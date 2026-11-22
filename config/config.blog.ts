@@ -6,12 +6,12 @@ const blog: BlogProps = {
     {
       title: "i'm a fullstack developer",
       description:
-        "I'm a brazilian dev and i'll write the worst piece of code you'll ever see 🚀.",
+        "I'm a brazilian dev and i'll write the worst piece of code you'll ever see.",
       footer: "i mostly work with Nextjs and GO",
     },
     {
       title: "... but also a editor",
-      description: `i also like to film some cool cars and make some "cool" edits with it 🔥.`,
+      description: `i also like to film some cool cars and make some "cool" edits with it.`,
       footer: "i work with Premiere and After Effects",
     },
   ],
