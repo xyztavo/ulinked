@@ -61,6 +61,8 @@ const config: Config = {
 
   ## 🚀 Quick Start
 
+  Requires **Node.js 26+**.
+
   ```bash
   git clone https://github.com/xyztavo/ulinked.git
   cd ulinked
