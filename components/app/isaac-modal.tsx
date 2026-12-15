@@ -22,7 +22,9 @@ const loadModule = async <T,>(url: string): Promise<T> => {
   return importer(url);
 };
 
-type PadModule = {
+// The room code, the host token and the invite URL all come from the page's own
+// protocol module, so the card and the game page cannot disagree about the format.
+type ProtocolModule = {
   generatePadCode: () => string;
   generatePadToken: () => string;
   buildPadInviteUrl: (options: {
@@ -57,7 +59,7 @@ export function IsaacModal({
     (async () => {
       try {
         const [pad, qrMod] = await Promise.all([
-          loadModule<PadModule>("/isaac/pad_client.mjs"),
+          loadModule<ProtocolModule>("/isaac/pad_protocol.mjs"),
           loadModule<QrModule>("/isaac/qr.mjs"),
         ]);
         const room = pad.generatePadCode();
