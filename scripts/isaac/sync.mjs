@@ -63,7 +63,12 @@ const FORCE_PLAY_BUTTON = `<script>
 
 // One module script: it brings its own styles (the landing and the panel inject
 // what they need), so the game page gains exactly one element.
-const GLUE = `<script type="module" src="./isaac-phone.mjs"></script>`;
+//
+// The address is absolute on purpose: the page is served at /isaac (no trailing
+// slash), so a relative "./isaac-phone.mjs" would be resolved against the site
+// root and 404. Every other URL the page builds is derived from its own location
+// (import.meta.url), so it does not care how the page was addressed.
+const GLUE = `<script type="module" src="/isaac/isaac-phone.mjs"></script>`;
 
 // Strip a previous injection so the tool can be re-run over its own output.
 export function stripInjections(html) {

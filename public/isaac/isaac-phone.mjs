@@ -20,11 +20,15 @@ import { renderQrSvg } from './qr.mjs';
 const params = new URLSearchParams(location.search);
 const log = (line) => console.log(`[isaac] ${line}`);
 
+// Everything this module imports lives beside it, whatever address the page was
+// opened at (/isaac, /isaac/, /isaac/index.html, or a file path in a test).
+const HERE = new URL('./', import.meta.url);
+
 // The relay the QR hands to the phone: an explicit ?padws=, a page-provided
 // window.isaacPadRelayUrl, the local development relay on localhost, or the
 // deployed one (pad_protocol.mjs decides).
 const RELAY = params.get('padws') || (typeof window.isaacPadRelayUrl === 'string' ? window.isaacPadRelayUrl : null);
-const PAD_PAGE = params.get('padpage') || new URL('./pad.html', location.href).toString();
+const PAD_PAGE = params.get('padpage') || new URL('pad.html', HERE).toString();
 // A card on the site in front of this page can open the room for us: it hands over
 // the code (and its host token) so the phone that scanned it is already paired.
 const ROOM = params.get('room');

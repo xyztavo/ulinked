@@ -85,13 +85,13 @@ export function IsaacModal({
         const room = pad.generatePadCode();
         const secret = pad.generatePadToken();
         const invite = pad.buildPadInviteUrl({
-          pageUrl: new URL(isaac.padPage, window.location.href).toString(),
+          pageUrl: new URL(isaac.padPage, window.location.origin).toString(),
           room,
           relayUrl: isaac.relayUrl,
         });
 
         if (cancelled) return;
-        setPadUrl(new URL(isaac.padPage, window.location.href).toString());
+        setPadUrl(new URL(isaac.padPage, window.location.origin).toString());
         setQr(qrMod.renderQrSvg(invite, { title: "Phone controller link" }));
         setCode(room);
         setToken(secret);
