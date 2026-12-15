@@ -15,7 +15,7 @@ const config: ConfigProps = {
   avatarImgSrc: "/assets/profile.png",
   buttons: [
     {
-      title: "🎮 play isaac (phone = controller)",
+      title: "The Binding of Isaac",
       link: "/isaac/",
     },
     {

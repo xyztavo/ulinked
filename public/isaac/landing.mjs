@@ -1,4 +1,4 @@
-// copied from scripts/recomp/web/landing.mjs of the game repository by scripts/isaac/sync.mjs (sha256:7f86d7689c85f4bf).
+// copied from scripts/recomp/web/landing.mjs of the game repository by scripts/isaac/sync.mjs (sha256:0b13f39debcffeec).
 // Edit it there and run `npm run isaac:sync`; this copy is overwritten.
 // landing.mjs -- the page the game opens on: a doorway in three dimensions, and
 // a button that walks through it into the run.
@@ -223,6 +223,27 @@ export const LANDING_CSS = `
     background: #79b36a; box-shadow: 0 0 0 2px #14110f, 0 0 8px rgba(121,179,106,.9);
   }
   .isaac-landing__pad[hidden] { display: none !important; }
+  /* The phone QR sits in the corner of the room: scan it before walking in and the
+     phone is already player one. */
+  .isaac-landing__scan {
+    position: absolute; left: 14px; bottom: 12px; transform: translateZ(80px);
+    display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px;
+    background: rgba(20,17,15,.94); border: 1px solid #3a2f27; border-radius: 12px;
+    box-shadow: 0 10px 26px rgba(0,0,0,.5);
+  }
+  .isaac-landing__scan[hidden] { display: none !important; }
+  .isaac-landing__scan-qr { display: grid; place-items: center; width: 88px; height: 88px; background: #f4e7c8; border-radius: 6px; overflow: hidden; }
+  .isaac-landing__scan-qr svg { width: 88px; height: 88px; display: block; }
+  .isaac-landing__scan-text { display: flex; flex-direction: column; gap: 2px; max-width: 13em; }
+  .isaac-landing__scan-text strong { font-size: 12px; font-weight: 600; color: #e9dfcf; }
+  .isaac-landing__scan-text span { font-size: 11px; color: #7d7263; }
+  .isaac-landing__scan-code {
+    font-family: ui-monospace, Consolas, monospace; font-size: 15px !important; letter-spacing: .22em;
+    color: #e0a842 !important; user-select: all;
+  }
+  @media (max-width: 900px), (max-height: 520px) {
+    .isaac-landing__scan { display: none; }
+  }
   .isaac-landing__vignette {
     position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(70% 65% at 50% 50%, transparent 40%, rgba(0,0,0,.72) 100%);
@@ -293,6 +314,14 @@ export function createLanding(opts = {}) {
       </div>
       <div class="isaac-landing__hint">or press <kbd>Enter</kbd> · WASD moves, arrows shoot</div>
       <button class="isaac-landing__pad" type="button" hidden></button>
+      <div class="isaac-landing__scan" data-scan hidden>
+        <div class="isaac-landing__scan-qr" data-scan-qr></div>
+        <div class="isaac-landing__scan-text">
+          <strong>Scan to play with your phone</strong>
+          <span>it becomes the controller</span>
+          <span class="isaac-landing__scan-code" data-scan-code>------</span>
+        </div>
+      </div>
     </div>
     <div class="isaac-landing__vignette"></div>`;
   host.appendChild(el);
@@ -374,6 +403,19 @@ export function createLanding(opts = {}) {
     padBtn.addEventListener('click', (event) => { event.stopPropagation(); onPad(); });
   }
 
+  // The scan card: the QR code of this room, drawn by the caller (the page has the
+  // room, the landing only has the pixels).
+  function setScan(svg, room) {
+    const card = el.querySelector('[data-scan]');
+    const box = el.querySelector('[data-scan-qr]');
+    const code = el.querySelector('[data-scan-code]');
+    if (!card || !box) return;
+    if (!svg) { card.hidden = true; return; }
+    if (box.dataset.qr !== svg) { box.dataset.qr = svg; box.innerHTML = svg; }
+    if (code) code.textContent = room || '';
+    card.hidden = false;
+  }
+
   // The corner button is an icon: the title and the label carry the words, and a
   // green dot (and the accent) say a phone is already playing.
   function setPadConnected(connected) {
@@ -391,6 +433,7 @@ export function createLanding(opts = {}) {
     state: () => state,
     isGone: () => finished,
     setPadConnected,
+    setScan,
     setPadLabel: (text) => { if (padBtn) padBtn.title = text; },
     destroy: () => {
       clearPending();

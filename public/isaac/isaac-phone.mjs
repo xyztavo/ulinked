@@ -15,6 +15,7 @@
 import { createLanding, landingEnabled } from './landing.mjs';
 import { createPhonePad } from './pad_client.mjs';
 import { createPhonePanel, createPadButton } from './phone_panel.mjs';
+import { renderQrSvg } from './qr.mjs';
 
 const params = new URLSearchParams(location.search);
 const log = (line) => console.log(`[isaac] ${line}`);
@@ -140,6 +141,21 @@ const showLanding = landingEnabled({ search: location.search, webdriver: navigat
 
 createPhoneBridge();
 
+// A room is open from the first frame and its QR is on the landing, so a phone can
+// be scanning before the game has even started: it is player one the moment the run
+// begins.
+function refreshScan() {
+  if (!landing) return;
+  try {
+    landing.setScan(renderQrSvg(phonePad.inviteUrl(), { moduleSize: 3, margin: 2, title: 'Phone controller link' }), phonePad.room);
+  } catch (e) {
+    log(`could not draw the QR code: ${e.message}`);
+  }
+}
+phonePad.onChange((ev) => { if (ev.type === 'room' || ev.type === 'status' || ev.type === 'pad' || ev.type === 'slot') refreshScan(); });
+phonePad.open();
+log(`room ${phonePad.room} is open — scan the QR or open ${PAD_PAGE}#room=${phonePad.room} on a phone`);
+
 if (showLanding) {
   const host = document.getElementById('stage') || document.body;
   landing = createLanding({
@@ -156,6 +172,7 @@ if (showLanding) {
     onPad: () => openPanel(),
     log,
   });
+  refreshScan();
   if (phonePad.isPaired()) landing.setPadConnected(true);
   log('landing up — press Enter or the button');
 } else {
