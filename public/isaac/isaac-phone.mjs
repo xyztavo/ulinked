@@ -80,7 +80,7 @@ function createPhoneBridge() {
       log(event.event === 'joined'
         ? `a phone joined as player ${phonePad.slot + 1}`
         : 'the phone left; the game sees a resting pad');
-      if (landing) landing.setPadLabel(event.event === 'joined' ? '📱 phone connected — tap for the QR code' : '📱 Use your phone as a controller');
+      if (landing) landing.setPadConnected(event.event === 'joined');
       if (panel && panel.isOpen()) panel.refresh();
     },
     log,
@@ -156,7 +156,7 @@ if (showLanding) {
     onPad: () => openPanel(),
     log,
   });
-  if (phonePad.isPaired()) landing.setPadLabel('📱 phone connected — tap for the QR code');
+  if (phonePad.isPaired()) landing.setPadConnected(true);
   log('landing up — press Enter or the button');
 } else {
   // No landing: the page's Play button (or its autoplay) is the way in, and the

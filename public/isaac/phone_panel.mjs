@@ -1,4 +1,4 @@
-// copied from scripts/recomp/web/phone_panel.mjs of the game repository by scripts/isaac/sync.mjs (sha256:25ad1b09780c040e).
+// copied from scripts/recomp/web/phone_panel.mjs of the game repository by scripts/isaac/sync.mjs (sha256:a48fc1ebe266b1ba).
 // Edit it there and run `npm run isaac:sync`; this copy is overwritten.
 // phone_panel.mjs -- the game page's "use your phone as a controller" panel: a QR
 // code, the room code, and what the phone is doing right now.
@@ -7,6 +7,7 @@
 // service, and the room code only travels in the URL's fragment, which the
 // browser never sends to a server.
 import { renderQrSvg } from './qr.mjs';
+import { JOYSTICK_ICON } from './landing.mjs';
 
 export const PANEL_CSS_ID = 'isaac-phone-panel-css';
 
@@ -22,7 +23,9 @@ export const PANEL_CSS = `
     border: 1px solid #3a2f27; border-radius: 10px; padding: 16px 18px 14px;
     box-shadow: 0 24px 60px rgba(0,0,0,.6);
   }
-  .isaac-padpanel__card h2 { margin: 0 0 2px; font-size: 15px; letter-spacing: .04em; }
+  .isaac-padpanel__card h2 { margin: 0 0 2px; font-size: 15px; letter-spacing: .04em; display: flex; align-items: center; gap: 8px; }
+  .isaac-padpanel__icon { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: #2c241f; color: #e0a842; }
+  .isaac-padpanel__icon svg { width: 17px; height: 17px; }
   .isaac-padpanel__lead { margin: 0 0 12px; color: #a1937f; font-size: 12px; }
   .isaac-padpanel__qr { display: flex; justify-content: center; margin: 4px 0 10px; }
   .isaac-padpanel__qr svg { width: min(60vw, 232px); height: auto; border-radius: 6px; image-rendering: pixelated; }
@@ -44,13 +47,20 @@ export const PANEL_CSS = `
   .isaac-padpanel__keys { margin: 12px 0 0; padding: 10px 12px; background: #1a1512; border-radius: 8px; color: #a1937f; font-size: 11.5px; }
   .isaac-padpanel__keys b { color: #e9dfcf; font-weight: 600; }
   .isaac-padpanel__note { margin: 10px 0 0; color: #7d7263; font-size: 11px; text-align: center; }
+  /* Icon only (Lucide's joystick): the words live in the label and the tooltip. */
   .isaac-padbtn {
-    position: fixed; right: 8px; bottom: 8px; z-index: 7; display: flex; align-items: center; gap: 6px;
-    font: 12px/1 system-ui, sans-serif; color: #e9dfcf; background: rgba(33,27,23,.86);
-    border: 1px solid #3a2f27; border-radius: 999px; padding: 8px 12px; cursor: pointer; opacity: .82;
+    position: fixed; right: 8px; bottom: 8px; z-index: 7; display: grid; place-items: center;
+    width: 44px; height: 44px; padding: 0; color: #e9dfcf; background: rgba(33,27,23,.88);
+    border: 1px solid #3a2f27; border-radius: 50%; cursor: pointer; opacity: .85;
+    transition: transform 140ms ease-out, opacity 140ms ease-out, color 140ms, border-color 140ms;
   }
-  .isaac-padbtn:hover { opacity: 1; }
-  .isaac-padbtn[data-state="paired"] { color: #79b36a; border-color: #3d6b34; }
+  .isaac-padbtn svg { width: 21px; height: 21px; }
+  .isaac-padbtn:hover { opacity: 1; transform: scale(1.06); }
+  .isaac-padbtn[data-state="paired"] { color: #9ada86; border-color: #3d6b34; opacity: 1; }
+  .isaac-padbtn[data-state="paired"]::after {
+    content: ""; position: absolute; right: 1px; top: 1px; width: 10px; height: 10px; border-radius: 50%;
+    background: #79b36a; box-shadow: 0 0 0 2px #14110f, 0 0 8px rgba(121,179,106,.9);
+  }
 `;
 
 function ensureStyles(doc) {
@@ -90,7 +100,7 @@ export function createPhonePanel(opts = {}) {
   el.setAttribute('aria-label', 'Play with your phone');
   el.innerHTML = `
     <div class="isaac-padpanel__card" role="document">
-      <h2>Play with your phone</h2>
+      <h2><span class="isaac-padpanel__icon" data-icon aria-hidden="true"></span>Play with your phone</h2>
       <p class="isaac-padpanel__lead">Scan this with your phone and it becomes a controller: left thumb moves, right thumb shoots.</p>
       <div class="isaac-padpanel__qr" data-qr></div>
       <p class="isaac-padpanel__code" data-code>------</p>
@@ -109,6 +119,7 @@ export function createPhonePanel(opts = {}) {
     </div>`;
   doc.body.appendChild(el);
 
+  el.querySelector('[data-icon]').innerHTML = JOYSTICK_ICON;
   const qrBox = el.querySelector('[data-qr]');
   const codeEl = el.querySelector('[data-code]');
   const statusEl = el.querySelector('[data-status]');
@@ -184,10 +195,12 @@ export function createPadButton(opts = {}) {
   const btn = doc.createElement('button');
   btn.type = 'button';
   btn.className = 'isaac-padbtn';
-  btn.title = 'Play with your phone as a controller';
+  btn.innerHTML = JOYSTICK_ICON;
   const label = () => {
     const paired = controller ? controller.isPaired() : false;
-    btn.textContent = paired ? '📱 phone connected' : '📱 phone controller';
+    const text = paired ? 'A phone is playing — show the QR code' : 'Play with your phone as a controller';
+    btn.setAttribute('aria-label', text);
+    btn.title = text;
     btn.dataset.state = paired ? 'paired' : 'idle';
   };
   label();
