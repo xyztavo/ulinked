@@ -65,6 +65,7 @@ export function IsaacModal({
   onOpenChange: (isOpen: boolean) => void;
 }) {
   const [qr, setQr] = useState<string>("");
+  const [padUrl, setPadUrl] = useState<string>("/isaac/pad.html");
   const [code, setCode] = useState<string>("");
   const [token, setToken] = useState<string>("");
   const [error, setError] = useState<string>("");
@@ -90,6 +91,7 @@ export function IsaacModal({
         });
 
         if (cancelled) return;
+        setPadUrl(new URL(isaac.padPage, window.location.href).toString());
         setQr(qrMod.renderQrSvg(invite, { title: "Phone controller link" }));
         setCode(room);
         setToken(secret);
@@ -193,6 +195,13 @@ export function IsaacModal({
               )}
               <p className="font-mono text-2xl tracking-[0.3em] text-primary">
                 {code || "······"}
+              </p>
+              <p className="text-center text-xs text-default-500">
+                Scan the code, or open{" "}
+                <span className="font-mono text-primary">
+                  {padUrl.replace(/^https?:\/\//, "")}
+                </span>{" "}
+                on your phone and type this code.
               </p>
               <p className="text-center text-xs text-default-500">
                 No phone? The keyboard works too: WASD moves, arrows shoot.
