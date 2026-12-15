@@ -10,7 +10,7 @@
     "isaac:sync": "node scripts/isaac/sync.mjs",
     "isaac:check": "node scripts/isaac/sync.mjs --check",
     "predev": "node scripts/isaac/sync.mjs --check || node scripts/isaac/sync.mjs",
-    "prebuild": "node scripts/isaac/sync.mjs"
+    "prebuild": "node scripts/isaac/sync.mjs --check"
   },
   "dependencies": {
     "@heroui/avatar": "^2.2.10",

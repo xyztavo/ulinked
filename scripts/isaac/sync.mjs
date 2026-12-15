@@ -85,6 +85,12 @@ export function inject(html) {
   return withGlue.replace('<head>', `<head>\n${BEGIN}\n${FORCE_PLAY_BUTTON}\n${END}`);
 }
 
+// A host that builds this app without the game repository (Vercel, CI) still has
+// the committed copy under public/isaac: it is the source of truth there.
+export function gameRepoAvailable() {
+  return existsSync(join(GAME_REPO, 'index.html'));
+}
+
 export function plan() {
   const files = [];
   const pageSrc = join(GAME_REPO, 'index.html');
@@ -101,8 +107,27 @@ export function plan() {
   return files;
 }
 
+// What the committed copy must contain for a build to be valid on its own.
+const REQUIRED = ['index.html', 'pad.html', 'isaac-phone.mjs', ...MODULES];
+
+function verifyCommittedCopy() {
+  const missing = REQUIRED.filter((rel) => !existsSync(join(OUT_DIR, rel)));
+  if (missing.length) {
+    console.error(`public/isaac is incomplete (missing ${missing.join(', ')}): run \`npm run isaac:sync\` where the game repository is checked out`);
+    return 1;
+  }
+  const page = readFileSync(join(OUT_DIR, 'index.html'), 'utf8');
+  if (!page.includes(BEGIN) || !page.includes('isaac-phone.mjs')) {
+    console.error('public/isaac/index.html carries no injected block: run `npm run isaac:sync`');
+    return 1;
+  }
+  console.log(`the game repository is not here; using the committed copy in public/isaac (${REQUIRED.length} files)`);
+  return 0;
+}
+
 function main(argv) {
   const check = argv.includes('--check');
+  if (!gameRepoAvailable()) return verifyCommittedCopy();
   let files;
   try {
     files = plan();
