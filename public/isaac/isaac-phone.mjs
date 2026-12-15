@@ -14,7 +14,7 @@
 //   ?padpage=URL      a pad page other than this site's /isaac/pad.html
 import { createLanding, landingEnabled } from './landing.mjs';
 import { createPhonePad } from './pad_client.mjs';
-import { createPhonePanel, createPadButton } from './phone_panel.mjs';
+import { createPhonePanel, createPadButton, createStartModal } from './phone_panel.mjs';
 import { renderQrSvg } from './qr.mjs';
 
 const params = new URLSearchParams(location.search);
@@ -62,6 +62,7 @@ function primeAudio() {
 // ---- the phone as a controller ----------------------------------------------------
 let phonePad = null;
 let panel = null;
+let startModal = null;
 let padButton = null;
 const originalRegistry = () => window.__isaacCoopVirtualPads || null;
 
@@ -156,6 +157,10 @@ phonePad.onChange((ev) => { if (ev.type === 'room' || ev.type === 'status' || ev
 phonePad.open();
 log(`room ${phonePad.room} is open — scan the QR or open ${PAD_PAGE}#room=${phonePad.room} on a phone`);
 
+// The order a player sees: the QR card first (scan, or walk in without a phone),
+// then the doorway animation, then the game.
+const showModal = params.get('modal') !== '0' && (showLanding || params.get('modal') === '1');
+
 if (showLanding) {
   const host = document.getElementById('stage') || document.body;
   landing = createLanding({
@@ -175,6 +180,16 @@ if (showLanding) {
   refreshScan();
   if (phonePad.isPaired()) landing.setPadConnected(true);
   log('landing up — press Enter or the button');
+  if (showModal) {
+    // The card sits in front of the doorway: the door is visible behind it.
+    startModal = createStartModal({
+      controller: phonePad,
+      onEnter: () => landing.enter(),
+      onSkip: () => { landing.finish(); primeAudio(); pressPlay(); ensurePadButton(); },
+      log,
+    });
+    startModal.open();
+  }
 } else {
   // No landing: the page's Play button (or its autoplay) is the way in, and the
   // panel is one click away in the corner.
@@ -191,6 +206,7 @@ if (params.get('pad') === '1') {
 // A driver (or a curious player) can reach the same things from the console.
 window.isaacPhone = {
   pad: () => phonePad,
+  start: () => startModal,
   panel: () => { openPanel(); return panel; },
   // The page's Play button only exists once the module has loaded: a press that
   // arrives earlier is queued here until it does.

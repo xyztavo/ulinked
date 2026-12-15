@@ -1,5 +1,5 @@
 "use client";
-import { Camera } from "lucide-react";
+import { Camera, Joystick } from "lucide-react";
 import { Button } from "@heroui/button";
 import { Badge } from "@heroui/badge";
 import { useDisclosure } from "@heroui/modal";
@@ -70,6 +70,18 @@ export default function Linktree() {
         <div className="flex flex-row gap-4 justify-center items-center">
           {/* AI Mimic Button */}
           {config.options.umimic && <UMimic />}
+          {/* The game, with your phone as the controller */}
+          {config.options.isaac !== false && (
+            <Button
+              isIconOnly
+              className="shadow-custom hover:text-white bg-transparent hover:bg-primary"
+              aria-label="The Binding of Isaac — play with your phone as the controller"
+              title="The Binding of Isaac"
+              onPress={() => window.open("/isaac/", "_blank")}
+            >
+              <Joystick />
+            </Button>
+          )}
           {config.options.gallery && (
             <Button
               isIconOnly

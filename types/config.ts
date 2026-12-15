@@ -33,4 +33,6 @@ interface Options {
   gallery: boolean;
   blog: boolean;
   umimic: boolean;
+  /** The joystick icon beside the chat button: the game, with a phone as the controller. */
+  isaac?: boolean;
 }

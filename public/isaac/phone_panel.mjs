@@ -1,4 +1,4 @@
-// copied from scripts/recomp/web/phone_panel.mjs of the game repository by scripts/isaac/sync.mjs (sha256:a48fc1ebe266b1ba).
+// copied from scripts/recomp/web/phone_panel.mjs of the game repository by scripts/isaac/sync.mjs (sha256:08c2d47f9339d1ad).
 // Edit it there and run `npm run isaac:sync`; this copy is overwritten.
 // phone_panel.mjs -- the game page's "use your phone as a controller" panel: a QR
 // code, the room code, and what the phone is doing right now.
@@ -187,6 +187,121 @@ export function createPhonePanel(opts = {}) {
   };
 }
 
+// The first thing the game page shows: the QR code, and one button to walk in. The
+// phone can be scanning while the door is still shut, so it is player one from the
+// first frame of the run.
+export const START_MODAL_CSS = `
+  .isaac-start { position: fixed; inset: 0; z-index: 9; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(60% 60% at 50% 45%, rgba(10,8,6,.72), rgba(6,5,4,.92)); backdrop-filter: blur(3px);
+    font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; color: #e9dfcf;
+    animation: isaac-start-in 220ms ease-out both; }
+  .isaac-start[hidden] { display: none !important; }
+  @keyframes isaac-start-in { from { opacity: 0; } to { opacity: 1; } }
+  .isaac-start__card {
+    width: min(92vw, 420px); text-align: center; padding: 22px 22px 18px;
+    background: linear-gradient(#241d19, #1b1512); border: 1px solid #3a2f27; border-radius: 16px;
+    box-shadow: 0 30px 70px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.05);
+    animation: isaac-start-card 260ms cubic-bezier(.2,.9,.3,1) both;
+  }
+  @keyframes isaac-start-card { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+  .isaac-start__title { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 0 0 4px; font-size: 17px; letter-spacing: .02em; }
+  .isaac-start__title span.icon { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #2c241f; color: #e0a842; }
+  .isaac-start__title svg { width: 19px; height: 19px; }
+  .isaac-start__lead { margin: 0 0 14px; color: #a1937f; font-size: 12.5px; }
+  .isaac-start__qr { display: grid; place-items: center; margin: 0 auto 10px; width: min(58vw, 230px); height: min(58vw, 230px);
+    background: #f4e7c8; border-radius: 10px; padding: 10px; box-sizing: border-box; }
+  .isaac-start__qr svg { width: 100%; height: 100%; display: block; }
+  .isaac-start__qr[data-empty="1"] { background: #241d19; color: #a1937f; font-size: 12px; padding: 18px; }
+  .isaac-start__code { font-family: ui-monospace, Consolas, monospace; font-size: 22px; letter-spacing: .3em; color: #e0a842; margin: 0 0 2px; user-select: all; }
+  .isaac-start__hint { margin: 0 0 16px; color: #7d7263; font-size: 11.5px; }
+  .isaac-start__row { display: flex; flex-direction: column; gap: 8px; }
+  .isaac-start button { font: inherit; border-radius: 10px; cursor: pointer; padding: 13px 18px; border: 1px solid #3a2f27; background: #2c241f; color: #e9dfcf; }
+  .isaac-start button.primary {
+    --lift: 6px; border: 0; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #23170c;
+    background: linear-gradient(#ffdf9a, #e9b452 40%, #c8902c);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.7), 0 var(--lift) 0 #6d4a17, 0 calc(var(--lift) + 8px) 20px rgba(0,0,0,.5);
+    transition: transform 120ms cubic-bezier(.2,.9,.3,1), box-shadow 120ms cubic-bezier(.2,.9,.3,1);
+  }
+  .isaac-start button.primary:hover { filter: brightness(1.06); }
+  .isaac-start button.primary:active { --lift: 2px; transform: translateY(4px); }
+  .isaac-start button.ghost { background: transparent; color: #a1937f; font-size: 12px; border-color: transparent; }
+  .isaac-start button.ghost:hover { color: #e9dfcf; }
+  @media (prefers-reduced-motion: reduce) { .isaac-start, .isaac-start__card { animation: none; } }
+`;
+
+export function createStartModal(opts = {}) {
+  const { doc = typeof document !== 'undefined' ? document : null, controller, onEnter = () => {}, onSkip = null, log = () => {} } = opts;
+  if (!doc || !controller) throw new Error('createStartModal needs a document and a controller');
+  ensureStyles(doc);
+  if (!doc.getElementById('isaac-start-css')) {
+    const style = doc.createElement('style');
+    style.id = 'isaac-start-css';
+    style.textContent = START_MODAL_CSS;
+    doc.head.appendChild(style);
+  }
+
+  const el = doc.createElement('div');
+  el.className = 'isaac-start';
+  el.hidden = true;
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  el.setAttribute('aria-label', 'Play with your phone');
+  el.innerHTML = `
+    <div class="isaac-start__card" role="document">
+      <h2 class="isaac-start__title"><span class="icon" data-icon aria-hidden="true"></span>Play with your phone</h2>
+      <p class="isaac-start__lead">Scan this and your phone becomes the controller — left thumb moves, right thumb shoots.</p>
+      <div class="isaac-start__qr" data-qr></div>
+      <p class="isaac-start__code" data-code>------</p>
+      <p class="isaac-start__hint">No phone? The keyboard works too: WASD moves, arrows shoot.</p>
+      <div class="isaac-start__row">
+        <button type="button" class="primary" data-enter>Enter the game</button>
+        <button type="button" class="ghost" data-skip hidden>Enter without the phone</button>
+      </div>
+    </div>`;
+  el.querySelector('[data-icon]').innerHTML = JOYSTICK_ICON;
+  doc.body.appendChild(el);
+
+  const qrBox = el.querySelector('[data-qr]');
+  const codeEl = el.querySelector('[data-code]');
+  const skipBtn = el.querySelector('[data-skip]');
+  if (onSkip) skipBtn.hidden = false;
+
+  function render() {
+    const snapshot = controller.snapshot();
+    codeEl.textContent = snapshot.room;
+    try {
+      qrBox.dataset.empty = '0';
+      qrBox.innerHTML = renderQrSvg(controller.inviteUrl(), { title: 'Phone controller link' });
+    } catch (e) {
+      qrBox.dataset.empty = '1';
+      qrBox.textContent = `Could not draw the QR code (${e.message})`;
+    }
+  }
+
+  function close() { el.hidden = true; }
+  function open() { el.hidden = false; render(); controller.open(); }
+
+  el.querySelector('[data-enter]').addEventListener('click', () => { close(); onEnter(); });
+  skipBtn.addEventListener('click', () => { close(); (onSkip || onEnter)(); });
+  el.addEventListener('click', (event) => { if (event.target === el) { close(); onEnter(); } });
+  const onKey = (event) => {
+    if (el.hidden) return;
+    if (event.key === 'Escape' || event.key === 'Enter' || event.key === ' ') { event.preventDefault(); close(); onEnter(); }
+  };
+  doc.addEventListener('keydown', onKey, true);
+  const unsubscribe = controller.onChange((ev) => { if (ev.type === 'room' && !el.hidden) render(); });
+  log('the start card is ready');
+
+  return {
+    element: el,
+    open,
+    close,
+    isOpen: () => !el.hidden,
+    render,
+    destroy: () => { unsubscribe(); doc.removeEventListener('keydown', onKey, true); el.remove(); },
+  };
+}
+
 // A small always-there button that opens the panel; the landing shows its own.
 export function createPadButton(opts = {}) {
   const { doc = typeof document !== 'undefined' ? document : null, onOpen = () => {}, controller = null } = opts;
@@ -209,4 +324,4 @@ export function createPadButton(opts = {}) {
   return { element: btn, destroy: () => { unsubscribe(); btn.remove(); } };
 }
 
-export default { createPhonePanel, createPadButton, panelStatus, PANEL_CSS };
+export default { createPhonePanel, createPadButton, createStartModal, panelStatus, PANEL_CSS, START_MODAL_CSS };

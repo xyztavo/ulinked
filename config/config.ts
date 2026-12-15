@@ -5,6 +5,7 @@ const config: ConfigProps = {
     blog: true,
     gallery: false, // this will only hide the gallery page, you can still access it by going to its respective routes.
     umimic: true, // this is for the ai chatbot that mimics you
+    isaac: true, // the joystick icon next to the chat button: the game, with your phone as the controller
   },
   nickname: "ustav",
   lanyard: {
@@ -14,10 +15,6 @@ const config: ConfigProps = {
   accentColor: "#7300ff",
   avatarImgSrc: "/assets/profile.png",
   buttons: [
-    {
-      title: "The Binding of Isaac",
-      link: "/isaac/",
-    },
     {
       title: "portfolio",
       link: "https://xyztavo.lunai.monster"
