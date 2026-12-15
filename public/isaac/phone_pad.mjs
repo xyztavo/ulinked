@@ -1,4 +1,4 @@
-// copied from scripts/recomp/web/phone_pad.mjs of the game repository by scripts/isaac/sync.mjs (sha256:03421ba5b4b2033f).
+// copied from scripts/recomp/web/phone_pad.mjs of the game repository by scripts/isaac/sync.mjs (sha256:186af3c17dbdba81).
 // Edit it there and run `npm run isaac:sync`; this copy is overwritten.
 // phone_pad.mjs -- the phone half of the QR joystick: the page the QR code opens.
 //
@@ -150,6 +150,7 @@ export function createPhoneController(opts = {}) {
   let lastSent = { ...NEUTRAL_PAD_STATE };
   let seq = 0;
   let slot = -1;
+  let everConnected = false;
   let sendTimer = 0;
   let beatTimer = 0;
   let reconnectTimer = 0;
@@ -168,6 +169,7 @@ export function createPhoneController(opts = {}) {
   function connect(newRoom) {
     const code = normalizePadCode(newRoom || roomCode);
     if (!code) { setStatus('error', 'that code is not a room code'); return false; }
+    if (code !== roomCode) everConnected = false;
     roomCode = code;
     if (!WebSocketImpl) { setStatus('error', 'this browser has no WebSocket'); return false; }
     wanted = true;
@@ -193,6 +195,7 @@ export function createPhoneController(opts = {}) {
     ws.onopen = () => {
       if (socket !== ws) return;
       attempts = 0;
+      everConnected = true;
       setStatus('open');
       startLoops();
     };
@@ -206,11 +209,11 @@ export function createPhoneController(opts = {}) {
       stopLoops();
       pad.releaseAll();
       lastSent = { ...NEUTRAL_PAD_STATE };
-      // A refused room (the code is old, the host left) must say so rather than
-      // spin: the relay answers with a plain HTTP status, which the browser
-      // reports as a failed handshake.
-      const refused = ev && typeof ev.code === 'number' && ev.code === 1006 && attempts === 0 && status === 'connecting';
-      setStatus(refused ? 'closed' : 'closed', refused ? 'the room is not open any more' : '');
+      // A handshake that never opened is not a closed room: the game page may not
+      // have opened it yet (the phone scanned the code from the site's card first).
+      // Say so, and keep trying.
+      const refused = ev && typeof ev.code === 'number' && ev.code === 1006 && !everConnected;
+      setStatus('closed', refused ? 'waiting for the game to open this room…' : '');
       if (wanted && reconnect) scheduleReconnect();
     };
     ws.onerror = () => { /* onclose carries the retry */ };
@@ -512,7 +515,8 @@ export function createPadUi(opts) {
     if (status === 'open') { setStatusText('connected'); setOverlay(false); }
     else if (status === 'connecting') { setStatusText('connecting…'); setOverlay(true, 'Connecting to the game…', null); }
     else if (status === 'closed') {
-      setStatusText(why ? `closed — ${why}` : 'closed');
+      const waiting = /waiting for the game/.test(why || '');
+      setStatusText(waiting ? 'waiting for the game…' : (why ? `closed — ${why}` : 'closed'));
       setOverlay(true, why || 'The room closed. Ask the game for a new code.', () => controller.connect(controller.room()));
     } else if (status === 'error') {
       setStatusText(`error — ${why}`);

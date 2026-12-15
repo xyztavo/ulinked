@@ -12,6 +12,7 @@ import config from "../../config/config";
 
 
 import { AlbumsModal } from "./albums-modal";
+import { IsaacModal } from "./isaac-modal";
 import SocialMedia from "./social-media";
 import { Spotify } from "./spotify";
 import { BadgeAvatar } from "./badge-avatar";
@@ -30,6 +31,11 @@ export default function Linktree() {
     isOpen: isAlbumsOpen,
     onOpen: onAlbumsOpen,
     onOpenChange: onAlbumsOpenChange,
+  } = useDisclosure();
+  const {
+    isOpen: isIsaacOpen,
+    onOpen: onIsaacOpen,
+    onOpenChange: onIsaacOpenChange,
   } = useDisclosure();
 
   const { data } = useSWR<LanyardResponse>(
@@ -77,7 +83,7 @@ export default function Linktree() {
               className="shadow-custom hover:text-white bg-transparent hover:bg-primary"
               aria-label="The Binding of Isaac — play with your phone as the controller"
               title="The Binding of Isaac"
-              onPress={() => window.open("/isaac/", "_blank")}
+              onPress={onIsaacOpen}
             >
               <Joystick />
             </Button>
@@ -95,6 +101,8 @@ export default function Linktree() {
         </div>
         {/* albuns modal */}
         <AlbumsModal isOpen={isAlbumsOpen} onOpenChange={onAlbumsOpenChange} />
+        {/* the game's QR card */}
+        <IsaacModal isOpen={isIsaacOpen} onOpenChange={onIsaacOpenChange} />
         {/* Buttons */}
         <div className="flex flex-col gap-6">
           {config.buttons.map((button) => (

@@ -25,6 +25,10 @@ const log = (line) => console.log(`[isaac] ${line}`);
 // deployed one (pad_protocol.mjs decides).
 const RELAY = params.get('padws') || (typeof window.isaacPadRelayUrl === 'string' ? window.isaacPadRelayUrl : null);
 const PAD_PAGE = params.get('padpage') || new URL('./pad.html', location.href).toString();
+// A card on the site in front of this page can open the room for us: it hands over
+// the code (and its host token) so the phone that scanned it is already paired.
+const ROOM = params.get('room');
+const ROOM_TOKEN = params.get('token');
 
 // ---- the game's own Play button is the way in ------------------------------------
 // The page waits for a click (sync.mjs forces ?autoplay=0) so the press that opens
@@ -70,6 +74,8 @@ function createPhoneBridge() {
   phonePad = createPhonePad({
     relayUrl: RELAY || undefined,
     pageUrl: PAD_PAGE,
+    code: ROOM || undefined,
+    token: ROOM_TOKEN || undefined,
     hasLocalPad: () => {
       try { return Array.from(navigator.getGamepads ? navigator.getGamepads() : []).some((p) => p && p.connected !== false); } catch { return false; }
     },
@@ -159,7 +165,9 @@ log(`room ${phonePad.room} is open — scan the QR or open ${PAD_PAGE}#room=${ph
 
 // The order a player sees: the QR card first (scan, or walk in without a phone),
 // then the doorway animation, then the game.
-const showModal = params.get('modal') !== '0' && (showLanding || params.get('modal') === '1');
+// With a handed-over room the card has already been shown (on the site), so the
+// page goes straight to the doorway.
+const showModal = params.get('modal') !== '0' && !ROOM && (showLanding || params.get('modal') === '1');
 
 if (showLanding) {
   const host = document.getElementById('stage') || document.body;
