@@ -38,6 +38,23 @@ type QrModule = {
   renderQrSvg: (text: string, options?: Record<string, unknown>) => string;
 };
 
+// The doorway the game opens on, played here first: the same scene and timeline the
+// game page uses, so the site's card walks you through it and then hands over.
+type Landing = {
+  element: HTMLElement;
+  enter: () => boolean;
+  isGone: () => boolean;
+  destroy: () => void;
+};
+
+type LandingModule = {
+  createLanding: (options: {
+    host: HTMLElement;
+    reducedMotion?: boolean;
+    onEnter?: () => void;
+  }) => Landing;
+};
+
 export function IsaacModal({
   isOpen,
   onOpenChange,
@@ -83,14 +100,58 @@ export function IsaacModal({
     };
   }, [isOpen, code]);
 
-  const enter = useCallback(() => {
-    // The card is behind us: the game page goes straight to its doorway.
+  // The doorway plays over the site, then the tab becomes the game: the game page
+  // is asked to skip its own landing (?landing=0) because this one just played.
+  const playDoorway = useCallback(async () => {
     const url = `/isaac/?room=${encodeURIComponent(code)}&token=${encodeURIComponent(
       token,
-    )}&modal=0`;
+    )}&modal=0&landing=0`;
 
-    window.open(url, "_blank");
+    try {
+      const { createLanding } = await loadModule<LandingModule>(
+        "/isaac/landing.mjs",
+      );
+      const host = document.createElement("div");
+
+      host.style.cssText =
+        "position:fixed;inset:0;z-index:80;background:#0a0806";
+      document.body.appendChild(host);
+      // The walk owns the screen: nothing scrolls behind the door.
+      const previousOverflow = document.body.style.overflow;
+
+      document.body.style.overflow = "hidden";
+      const reduced =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const landing = createLanding({ host, reducedMotion: reduced });
+      let left = false;
+      const go = () => {
+        if (left) return;
+
+        left = true;
+        document.body.style.overflow = previousOverflow;
+        window.location.assign(url);
+      };
+
+      // A click anywhere while the door opens skips the rest of the walk.
+      landing.element.addEventListener("click", go);
+      landing.enter();
+      const watch = window.setInterval(() => {
+        if (landing.isGone()) {
+          window.clearInterval(watch);
+          go();
+        }
+      }, 100);
+      // Nothing may leave a visitor staring at a closed door.
+      window.setTimeout(go, 6000);
+    } catch {
+      window.location.assign(url);
+    }
   }, [code, token]);
+
+  const enter = useCallback(() => {
+    void playDoorway();
+  }, [playDoorway]);
 
   return (
     <Modal
