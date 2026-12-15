@@ -6,7 +6,11 @@
     "dev": "next dev --turbo",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint . --ext .ts,.tsx -c .eslintrc.json --fix"
+    "lint": "eslint . --ext .ts,.tsx -c .eslintrc.json --fix",
+    "isaac:sync": "node scripts/isaac/sync.mjs",
+    "isaac:check": "node scripts/isaac/sync.mjs --check",
+    "predev": "node scripts/isaac/sync.mjs --check || node scripts/isaac/sync.mjs",
+    "prebuild": "node scripts/isaac/sync.mjs"
   },
   "dependencies": {
     "@heroui/avatar": "^2.2.10",

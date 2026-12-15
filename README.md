@@ -72,6 +72,13 @@ const config: Config = {
 
 Edit your profile and features in `config/config.ts`. See `config/` for ready examples.
 
+## 🎮 Isaac (with your phone as the controller)
+
+`/isaac` hosts *The Binding of Isaac: Repentance+* (the WebAssembly port) with a
+doorway landing screen and a QR code that turns a phone into a controller. The
+page and its modules live in `public/isaac/`, refreshed from the game repository
+by `npm run isaac:sync`; see [docs/ISAAC.md](docs/ISAAC.md).
+
 ## 🤖 uMimic (AI Chat)
 
 To enable uMimic, edit `config/config.umimic.ts` (set `apiBaseUrl`, `greeting`, and `personalities`) and enable `umimic` in `config/config.ts`. You also need a uMimic backend (see `xyztavo/umimic`).

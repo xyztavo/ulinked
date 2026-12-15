@@ -15,6 +15,10 @@ const config: ConfigProps = {
   avatarImgSrc: "/assets/profile.png",
   buttons: [
     {
+      title: "🎮 play isaac (phone = controller)",
+      link: "/isaac/",
+    },
+    {
       title: "portfolio",
       link: "https://xyztavo.lunai.monster"
     },
