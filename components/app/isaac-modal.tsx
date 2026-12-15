@@ -11,6 +11,8 @@ import {
 import { Joystick } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
+import isaac from "@/config/config.isaac";
+
 // The game is a plain page under public/isaac (see docs/ISAAC.md). Its two
 // helpers are browser modules, so they are loaded at runtime instead of being
 // bundled: the `new Function` wrapper keeps the bundler out of the import.
@@ -82,8 +84,9 @@ export function IsaacModal({
         const room = pad.generatePadCode();
         const secret = pad.generatePadToken();
         const invite = pad.buildPadInviteUrl({
-          pageUrl: new URL("/isaac/pad.html", window.location.href).toString(),
+          pageUrl: new URL(isaac.padPage, window.location.href).toString(),
           room,
+          relayUrl: isaac.relayUrl,
         });
 
         if (cancelled) return;
@@ -103,9 +106,10 @@ export function IsaacModal({
   // The doorway plays over the site, then the tab becomes the game: the game page
   // is asked to skip its own landing (?landing=0) because this one just played.
   const playDoorway = useCallback(async () => {
+    // The relay is named explicitly so the game page and the QR cannot disagree.
     const url = `/isaac/?room=${encodeURIComponent(code)}&token=${encodeURIComponent(
       token,
-    )}&modal=0&landing=0`;
+    )}&modal=0&landing=0&padws=${encodeURIComponent(isaac.relayUrl)}`;
 
     try {
       const { createLanding } = await loadModule<LandingModule>(
