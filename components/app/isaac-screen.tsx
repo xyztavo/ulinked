@@ -234,16 +234,6 @@ export function IsaacScreen({
             <Github size={14} />
             Isaac no GitHub
           </a>
-          <a
-            aria-label={`${credits.author.name} no GitHub`}
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-foreground/15 bg-transparent px-3 text-xs font-medium text-foreground/70 transition-colors hover:border-primary hover:bg-primary hover:text-white"
-            href={credits.author.github}
-            rel="noreferrer"
-            target="_blank"
-          >
-            <Github size={14} />
-            GitHub do chiikabu
-          </a>
         </div>
         <div className="flex flex-wrap justify-end gap-2">
           <Button

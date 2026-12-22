@@ -115,16 +115,6 @@ export function MineScreen({
 
       <div className="relative z-10 flex flex-wrap items-center justify-center gap-2 border-t border-foreground/15 bg-background px-4 py-2">
         <a
-          aria-label={`${credits.author.name} no GitHub`}
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-foreground/15 bg-transparent px-2.5 text-[11px] text-foreground/60 transition-colors hover:border-primary hover:bg-primary hover:text-white"
-          href={credits.author.github}
-          rel="noreferrer"
-          target="_blank"
-        >
-          <Github size={13} />
-          GitHub do chiikabu
-        </a>
-        <a
           className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-foreground/15 bg-transparent px-2.5 text-[11px] text-foreground/60 transition-colors hover:border-primary hover:bg-primary hover:text-white"
           href={credits.minecraft.repo}
           rel="noreferrer"
