@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowLeft, Joystick, Pickaxe } from "lucide-react";
+import { ArrowLeft, ExternalLink, Github, Joystick, Pickaxe } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@heroui/button";
 
+import credits from "@/config/config.credits";
 import isaac from "@/config/config.isaac";
 
 const loadModule = async <T,>(url: string): Promise<T> => {
@@ -213,7 +214,7 @@ export function IsaacScreen({
       </div>
 
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-4 pb-5 pt-2 sm:px-8 sm:pb-7">
-        <div>
+        <div className="flex flex-wrap items-center gap-2">
           {showMinecraft && (
             <button
               className="inline-flex h-10 items-center gap-2 rounded-xl border border-foreground/15 bg-transparent px-4 text-xs font-semibold uppercase tracking-[.16em] text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-white"
@@ -224,6 +225,25 @@ export function IsaacScreen({
               Jogar Minecraft
             </button>
           )}
+          <a
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-foreground/15 bg-transparent px-3 text-xs font-medium text-foreground/70 transition-colors hover:border-primary hover:bg-primary hover:text-white"
+            href={credits.isaac.site}
+            rel="noreferrer"
+            target="_blank"
+          >
+            <ExternalLink size={14} />
+            Isaac original
+          </a>
+          <a
+            aria-label={`${credits.author.name} no GitHub`}
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-foreground/15 bg-transparent px-3 text-xs font-medium text-foreground/70 transition-colors hover:border-primary hover:bg-primary hover:text-white"
+            href={credits.author.github}
+            rel="noreferrer"
+            target="_blank"
+          >
+            <Github size={14} />
+            GitHub
+          </a>
         </div>
         <div className="flex flex-wrap justify-end gap-2">
           <Button

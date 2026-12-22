@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowLeft, ExternalLink, Maximize2, Pickaxe } from "lucide-react";
+import { ArrowLeft, ExternalLink, Github, Maximize2, Pickaxe } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import credits from "@/config/config.credits";
 import mine from "@/config/config.mine";
 
 export function MineScreen({
@@ -93,25 +94,45 @@ export function MineScreen({
         </div>
       </div>
 
-      <div className="relative z-10 min-h-0 flex-1 overflow-hidden border-t border-foreground/15 bg-black">
-        {showFrame && (
-          <>
-            <iframe
-              ref={frameRef}
-              allowFullScreen
-              allow="autoplay; fullscreen; gamepad; pointer-lock; clipboard-write"
-              className="h-full w-full border-0 bg-black"
-              src={mine.url}
-              title="Minecraft Webcraft"
-              onLoad={() => setLoaded(true)}
-            />
-            {!loaded && (
-              <div className="pointer-events-none absolute inset-0 grid place-items-center bg-[#09070f] text-xs tracking-wide text-foreground/60">
-                Carregando Minecraft…
-              </div>
-            )}
-          </>
-        )}
+      {showFrame && (
+        <div className="relative z-10 min-h-0 flex-1 overflow-hidden border-t border-foreground/15 bg-black">
+          <iframe
+            ref={frameRef}
+            allowFullScreen
+            allow="autoplay; fullscreen; gamepad; pointer-lock; clipboard-write"
+            className="h-full w-full border-0 bg-black"
+            src={mine.url}
+            title="Minecraft Webcraft"
+            onLoad={() => setLoaded(true)}
+          />
+          {!loaded && (
+            <div className="pointer-events-none absolute inset-0 grid place-items-center bg-[#09070f] text-xs tracking-wide text-foreground/60">
+              Carregando Minecraft…
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="relative z-10 flex flex-wrap items-center justify-center gap-2 border-t border-foreground/15 bg-background px-4 py-2">
+        <a
+          aria-label={`${credits.author.name} no GitHub`}
+          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-foreground/15 bg-transparent px-2.5 text-[11px] text-foreground/60 transition-colors hover:border-primary hover:bg-primary hover:text-white"
+          href={credits.author.github}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <Github size={13} />
+          GitHub do chiikabu
+        </a>
+        <a
+          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-foreground/15 bg-transparent px-2.5 text-[11px] text-foreground/60 transition-colors hover:border-primary hover:bg-primary hover:text-white"
+          href={credits.minecraft.repo}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <ExternalLink size={13} />
+          Webcraft original
+        </a>
       </div>
     </div>
   );
