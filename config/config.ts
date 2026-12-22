@@ -6,6 +6,7 @@ const config: ConfigProps = {
     gallery: false, // this will only hide the gallery page, you can still access it by going to its respective routes.
     umimic: true, // this is for the ai chatbot that mimics you
     isaac: true, // the joystick icon next to the chat button: the game, with your phone as the controller
+    minecraft: true, // the pickaxe icon: Minecraft Webcraft inside a modal
   },
   nickname: "ustav",
   lanyard: {

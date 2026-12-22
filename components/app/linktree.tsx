@@ -12,7 +12,6 @@ import config from "../../config/config";
 
 
 import { AlbumsModal } from "./albums-modal";
-import { IsaacModal } from "./isaac-modal";
 import SocialMedia from "./social-media";
 import { Spotify } from "./spotify";
 import { BadgeAvatar } from "./badge-avatar";
@@ -26,16 +25,15 @@ export interface LanyardResponse {
   success: boolean;
 }
 
-export default function Linktree() {
+export default function Linktree({
+  onOpenGames,
+}: {
+  onOpenGames?: () => void;
+}) {
   const {
     isOpen: isAlbumsOpen,
     onOpen: onAlbumsOpen,
     onOpenChange: onAlbumsOpenChange,
-  } = useDisclosure();
-  const {
-    isOpen: isIsaacOpen,
-    onOpen: onIsaacOpen,
-    onOpenChange: onIsaacOpenChange,
   } = useDisclosure();
 
   const { data } = useSWR<LanyardResponse>(
@@ -76,14 +74,15 @@ export default function Linktree() {
         <div className="flex flex-row gap-4 justify-center items-center">
           {/* AI Mimic Button */}
           {config.options.umimic && <UMimic />}
-          {/* The game, with your phone as the controller */}
-          {config.options.isaac !== false && (
+          {/* Games: full-screen 3D cube for Isaac and Minecraft */}
+          {(config.options.isaac !== false ||
+            config.options.minecraft !== false) && (
             <Button
               isIconOnly
+              aria-label="Games — The Binding of Isaac and Minecraft"
               className="shadow-custom hover:text-white bg-transparent hover:bg-primary"
-              aria-label="The Binding of Isaac — play with your phone as the controller"
-              title="The Binding of Isaac"
-              onPress={onIsaacOpen}
+              title="Games"
+              onPress={() => onOpenGames?.()}
             >
               <Joystick />
             </Button>
@@ -101,8 +100,6 @@ export default function Linktree() {
         </div>
         {/* albuns modal */}
         <AlbumsModal isOpen={isAlbumsOpen} onOpenChange={onAlbumsOpenChange} />
-        {/* the game's QR card */}
-        <IsaacModal isOpen={isIsaacOpen} onOpenChange={onIsaacOpenChange} />
         {/* Buttons */}
         <div className="flex flex-col gap-6">
           {config.buttons.map((button) => (

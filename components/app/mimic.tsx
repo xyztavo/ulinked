@@ -1,19 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Stars, X } from "lucide-react";
+import { Send, Stars } from "lucide-react";
 import axios from "axios";
 import { Button } from "@heroui/button";
-import {
-  Modal,
-  ModalBody,
-  ModalContent,
-  ModalFooter,
-  ModalHeader,
-  useDisclosure,
-} from "@heroui/modal";
-import { Chip, Input } from "@heroui/react";
+import { Input } from "@heroui/react";
 
+import { AppModal } from "@/components/ui/app-modal";
 import config from "@/config/config";
 import { UmimicConfig } from "@/config/config.umimic";
 import {
@@ -26,11 +19,9 @@ type UmimicResponse = { reply: string };
 type ChatMessage = { from: "user" | "bot"; text: string };
 
 export function UMimic(): JSX.Element {
-  const {
-    isOpen: isMimicOpen,
-    onOpen: onMimicOpen,
-    onOpenChange: onMimicOpenChange,
-  } = useDisclosure();
+  const [isMimicOpen, setIsMimicOpen] = useState(false);
+  const onMimicOpen = () => setIsMimicOpen(true);
+  const onMimicOpenChange = (open: boolean) => setIsMimicOpen(open);
 
   const messagesContainerRef = useRef<HTMLDivElement | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
@@ -214,113 +205,146 @@ export function UMimic(): JSX.Element {
         </div>
       )}
 
-      <Modal
-        className="font-mono"
+      <AppModal
         isOpen={isMimicOpen}
-        onOpenChange={onMimicOpenChange}
+        labelledBy="mimic-modal-title"
+        size="lg"
+        onClose={() => onMimicOpenChange(false)}
       >
-        <ModalContent className="max-h-[80dvh] sm:max-h-[70dvh] h-auto w-full max-w-md">
-          {(onClose) => (
-            <>
-              <ModalHeader className="flex-col gap-2">
-                <div className="flex flex-row justify-between w-full px-2">
-                  <div>{config.nickname}</div>
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+          <div className="flex flex-col gap-3 pb-4 pl-5 pr-12 pt-5">
+            <div className="flex w-full items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-foreground/15 text-primary">
+                  <Stars size={18} />
+                </span>
+                <div className="flex flex-col">
+                  <span
+                    className="text-base font-semibold leading-tight"
+                    id="mimic-modal-title"
+                  >
+                    {config.nickname}
+                  </span>
+                  <span className="text-[11px] font-normal text-foreground/50">
+                    AI mimic · talk to me
+                  </span>
                 </div>
-                {UmimicConfig.personalities && (
-                  <div className="flex flex-row gap-2 flex-wrap px-2">
-                    {UmimicConfig.personalities.map((personality, index) => (
-                      <Chip
-                        key={personality.name}
-                        className="cursor-pointer transition-colors"
-                        color="primary"
-                        variant={personalityIndex === index ? "solid" : "flat"}
-                        onClick={() => {
-                          setPersonalityIndex(index);
-                          const newSystemMessage = {
-                            role: "system",
-                            content: personality.prompt,
-                          };
-
-                          setSystemMessage(newSystemMessage);
-                          localStorage.setItem(
-                            "umimic_personality",
-                            personality.prompt,
-                          );
-                        }}
-                      >
-                        {personality.name}
-                      </Chip>
-                    ))}
-                  </div>
-                )}
-              </ModalHeader>
-              <ModalBody className="flex-grow overflow-y-auto">
-                <div
-                  ref={messagesContainerRef}
-                  className="flex flex-col gap-3 min-h-full"
-                >
-                  {messages.length === 0 && (
-                    <div className="text-center text-gray-500 text-sm">
-                      Nenhuma conversa ainda 😶
-                    </div>
-                  )}
-
-                  {messages.map((m, i) => (
-                    <div
-                      key={i}
-                      className={`flex ${m.from === "user" ? "justify-end" : "justify-start"}`}
-                    >
-                      {m.from === "user" ? (
-                        <div className="rounded-2xl p-2 px-3 bg-primary text-white break-words max-w-[80%]">
-                          {m.text}
-                        </div>
-                      ) : (
-                        <MessageBubble
-                          skipAnimation={i < messages.length - 1}
-                          text={m.text}
-                          onComplete={() => scrollToBottom("smooth")}
-                        />
-                      )}
-                    </div>
-                  ))}
-
-                  {loading && (
-                    <div className="flex justify-start">
-                      <BotTypingIndicator />
-                    </div>
-                  )}
-
-                  {isUserTyping && (
-                    <div className="flex justify-end">
-                      <TypingIndicator />
-                    </div>
-                  )}
-
-                  <div ref={messagesEndRef} />
-                </div>
-              </ModalBody>
-
-              <ModalFooter className="flex flex-row gap-2">
-                <Input
-                  ref={inputRef}
-                  placeholder="Digite algo..."
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && !e.shiftKey) {
-                      e.preventDefault();
-                      handleSend();
+              </div>
+            </div>
+            {UmimicConfig.personalities && (
+              <div className="flex flex-row flex-wrap gap-2">
+                {UmimicConfig.personalities.map((personality, index) => (
+                  <Button
+                    key={personality.name}
+                    className={
+                      personalityIndex === index
+                        ? "h-7 min-w-0 border border-primary bg-primary px-3 text-[11px] font-semibold text-white"
+                        : "h-7 min-w-0 border border-foreground/15 bg-transparent px-3 text-[11px] font-semibold text-foreground hover:border-primary hover:bg-primary hover:text-white"
                     }
-                  }}
-                />
-                <Button isIconOnly color="danger" onPress={onClose}>
-                  <X />
-                </Button>
-              </ModalFooter>
-            </>
-          )}
-        </ModalContent>
-      </Modal>
+                    radius="full"
+                    size="sm"
+                    onClick={() => {
+                      setPersonalityIndex(index);
+                      const newSystemMessage = {
+                        role: "system",
+                        content: personality.prompt,
+                      };
+
+                      setSystemMessage(newSystemMessage);
+                      localStorage.setItem(
+                        "umimic_personality",
+                        personality.prompt,
+                      );
+                    }}
+                  >
+                    {personality.name}
+                  </Button>
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-4">
+            <div
+              ref={messagesContainerRef}
+              className="flex min-h-full flex-col gap-3"
+            >
+              {messages.length === 0 && (
+                <div className="rounded-xl border border-dashed border-foreground/15 px-4 py-6 text-center text-xs text-foreground/50">
+                  Nenhuma conversa ainda 😶
+                </div>
+              )}
+
+              {messages.map((m, i) => (
+                <div
+                  key={i}
+                  className={`flex ${m.from === "user" ? "justify-end" : "justify-start"}`}
+                >
+                  {m.from === "user" ? (
+                    <div className="max-w-[82%] break-words rounded-2xl rounded-br-md bg-primary px-3.5 py-2 text-[13px] leading-relaxed text-white">
+                      {m.text}
+                    </div>
+                  ) : (
+                    <MessageBubble
+                      skipAnimation={i < messages.length - 1}
+                      text={m.text}
+                      onComplete={() => scrollToBottom("smooth")}
+                    />
+                  )}
+                </div>
+              ))}
+
+              {loading && (
+                <div className="flex justify-start">
+                  <BotTypingIndicator />
+                </div>
+              )}
+
+              {isUserTyping && (
+                <div className="flex justify-end">
+                  <TypingIndicator />
+                </div>
+              )}
+
+              <div ref={messagesEndRef} />
+            </div>
+          </div>
+          <div className="flex items-center gap-2 px-5 py-3">
+            <Input
+              ref={inputRef}
+              aria-label="Message"
+              classNames={{
+                base: "flex-1",
+                input: "text-sm text-foreground placeholder:text-foreground/40",
+                inputWrapper:
+                  "h-11 !border !border-foreground/15 !bg-transparent hover:!border-primary/60 group-data-[focus=true]:!border-primary",
+              }}
+              placeholder="Digite algo..."
+              radius="lg"
+              value={message}
+              variant="bordered"
+              onChange={(e) => setMessage(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  handleSend();
+                }
+              }}
+            />
+            <Button
+              isIconOnly
+              aria-label="Send message"
+              className="shrink-0"
+              color="primary"
+              isDisabled={!message.trim() || loading}
+              onPress={() => {
+                void handleSend();
+              }}
+            >
+              <Send size={17} />
+            </Button>
+          </div>
+        </div>
+      </AppModal>
     </>
   );
 }

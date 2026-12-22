@@ -20,6 +20,82 @@ import { renderQrSvg } from './qr.mjs';
 const params = new URLSearchParams(location.search);
 const log = (line) => console.log(`[isaac] ${line}`);
 
+// The game ships its own touch layer (the in-game joystick, the key drawer and
+// the co-op sticks) in warm parchment/red. The site is purple on near-black, so
+// this app-owned sheet repaints that layer to match the rest of the site. It is
+// injected here rather than edited into index.html because the page is synced
+// from the game repository and would overwrite it.
+const TOUCH_THEME_CSS = `
+  :root {
+    --bg: #09070f; --panel: #120e1b; --edge: rgba(255,255,255,.12);
+    --ink: #f4f1fa; --dim: #9b93ac; --accent: #8c33ff; --bar: #7300ff;
+    --err: #ff7a7a; --ok: #b794ff; --load: #b794ff; --load-dim: #7e768f;
+  }
+  .touch-stick-base, .coop-tbase {
+    border-color: rgba(183,148,255,.38) !important; background: rgba(9,7,15,.4) !important;
+  }
+  .touch-stick-knob, .coop-tknob {
+    background: rgba(244,241,250,.22) !important; box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 4px 12px rgba(0,0,0,.35) !important;
+  }
+  .touch-stick.is-held .touch-stick-knob { background: #7300ff !important; border-color: #b794ff !important; }
+  .touch-stick.is-held .touch-stick-base { border-color: rgba(183,148,255,.75) !important; background: rgba(115,0,255,.18) !important; }
+  #touch-controls.is-locked .touch-stick-base { border-color: rgba(183,148,255,.5) !important; }
+  #touch-controls.is-locked .touch-stick-base::after { background: #b794ff !important; }
+  .touch-kbd-toggle, .touch-kbd-mouse-pill {
+    border: 2px solid rgba(255,255,255,.12) !important; background: rgba(18,14,27,.92) !important; color: #f4f1fa !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.45) !important;
+  }
+  .touch-kbd-toggle:hover, .touch-kbd-mouse-pill:hover { background: rgba(30,22,46,.96) !important; }
+  .touch-kbd-toggle.is-active, .touch-kbd-toggle.is-active:hover,
+  .touch-kbd-toggle.is-mouse, .touch-kbd-toggle.is-mouse:hover {
+    background: #7300ff !important; color: #ffffff !important; border-color: rgba(183,148,255,.6) !important;
+  }
+  .touch-kbd-pill-label { color: #b794ff !important; }
+  .touch-kbd-pill-btn, .touch-kbd-action, .touch-kbd-tab {
+    border: 1.5px solid rgba(255,255,255,.12) !important; background: #171122 !important; color: #f4f1fa !important;
+  }
+  .touch-kbd-pill-btn:hover, .touch-kbd-action:hover, .touch-kbd-tab:hover { background: #21182f !important; }
+  .touch-kbd-pill-btn.is-active, .touch-kbd-pill-btn.is-active:hover,
+  .touch-kbd-action.is-active, .touch-kbd-action.is-active:hover,
+  .touch-kbd-tab.is-active, .touch-kbd-tab.is-active:hover {
+    background: #7300ff !important; color: #ffffff !important; border-color: #b794ff !important;
+  }
+  .touch-kbd-pill-exit, .touch-kbd-pill-exit:hover, .touch-kbd-close, .touch-kbd-close:hover {
+    background: #1e1830 !important; color: #f4f1fa !important; border-color: rgba(255,255,255,.14) !important;
+  }
+  .touch-kbd-drawer {
+    background: rgba(13,10,20,.97) !important; color: #f4f1fa !important;
+    border: 1px solid rgba(255,255,255,.12) !important;
+    box-shadow: 0 12px 34px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,255,255,.04) !important;
+  }
+  .touch-kbd-header { border-bottom-color: rgba(255,255,255,.1) !important; }
+  .touch-kbd-pin-banner { background: rgba(115,0,255,.16) !important; color: #c3a6ff !important; }
+  .touch-kbd-key {
+    border: 1px solid rgba(255,255,255,.12) !important; background: #171122 !important; color: #f4f1fa !important;
+    box-shadow: 0 2px 0 rgba(0,0,0,.55) !important;
+  }
+  .touch-kbd-key:hover { background: #1e1730 !important; }
+  .touch-kbd-key.is-mod, .touch-kbd-key.is-mod:hover { background: #1d1630 !important; }
+  .touch-kbd-key.is-down, .touch-kbd-key.is-down:hover { background: #7300ff !important; color: #ffffff !important; border-color: #b794ff !important; }
+  .touch-kbd-key.is-pinned-chip, .touch-kbd-key.is-pinned-chip:hover {
+    background: rgba(115,0,255,.22) !important; border-color: rgba(183,148,255,.55) !important; color: #e4d9ff !important;
+  }
+  .touch-kbd-drawer.is-pin-edit .touch-kbd-key.is-pinned,
+  .touch-kbd-drawer.is-pin-edit .touch-kbd-key.is-pinned:hover {
+    background: #7300ff !important; border-color: #b794ff !important; color: #ffffff !important;
+  }
+  .coop-tbtns button {
+    background: rgba(14,11,21,.88) !important; color: #f4f1fa !important; border-color: rgba(255,255,255,.14) !important;
+  }
+  .coop-tbtns button.is-held { background: #7300ff !important; color: #ffffff !important; border-color: #b794ff !important; }
+`;
+if (typeof document !== 'undefined' && !document.getElementById('isaac-app-theme')) {
+  const theme = document.createElement('style');
+  theme.id = 'isaac-app-theme';
+  theme.textContent = TOUCH_THEME_CSS;
+  document.head.appendChild(theme);
+}
+
 // Everything this module imports lives beside it, whatever address the page was
 // opened at (/isaac, /isaac/, /isaac/index.html, or a file path in a test).
 const HERE = new URL('./', import.meta.url);
@@ -158,7 +234,7 @@ createPhoneBridge();
 function refreshScan() {
   if (!landing) return;
   try {
-    landing.setScan(renderQrSvg(phonePad.inviteUrl(), { moduleSize: 3, margin: 2, title: 'Phone controller link' }), phonePad.room);
+    landing.setScan(renderQrSvg(phonePad.inviteUrl(), { moduleSize: 3, margin: 2, title: 'Phone controller link', light: '#ffffff', dark: '#0b0812' }), phonePad.room);
   } catch (e) {
     log(`could not draw the QR code: ${e.message}`);
   }

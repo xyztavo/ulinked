@@ -3,56 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#14110f">
+<meta name="theme-color" content="#09070f">
 <meta name="robots" content="noindex">
 <title>Isaac phone controller</title>
 <style>
   :root {
-    --ink: #e9dfcf; --dim: #a1937f; --edge: #3a2f27; --panel: #211b17; --accent: #e0a842;
-    --ok: #79b36a; --err: #d24d3f;
+    --ink: #f4f1fa; --dim: #9b93ac; --faint: #756e84;
+    --edge: rgba(236,237,238,.15); --panel: #120e1b; --panel-2: #171122;
+    --accent: #7300ff; --accent-soft: #b794ff; --accent-hover: #821dff;
+    --ok: #b794ff; --err: #ff7a7a;
     color-scheme: dark;
     font: 14px/1.4 system-ui, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; background: #0b0908; color: var(--ink); }
+  html, body { height: 100%; margin: 0; background: #09070f; color: var(--ink); }
   body {
     overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
     -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background: radial-gradient(120% 70% at 50% 0%, #140d22 0%, #09070f 62%);
   }
   [hidden] { display: none !important; }
   #pad { position: fixed; inset: 0; display: grid; grid-template-rows: auto 1fr; }
   header {
-    display: flex; align-items: center; gap: 10px; padding: 6px 12px; font-size: 12px; color: var(--dim);
-    background: #141110; border-bottom: 1px solid var(--edge);
+    display: flex; align-items: center; gap: 10px; padding: 8px 12px; font-size: 12px; color: var(--dim);
+    background: rgba(12,9,19,.9); border-bottom: 1px solid var(--edge);
   }
   header .room { font-family: ui-monospace, Consolas, monospace; letter-spacing: .14em; color: var(--ink); font-size: 13px; }
-  header .slot { margin-left: auto; color: var(--accent); font-weight: 600; }
+  header .slot { margin-left: auto; color: var(--accent-soft); font-weight: 600; }
   header .status { min-width: 8em; }
-  header .status[data-state="open"] { color: var(--ok); }
+  header .status[data-state="open"] { color: var(--accent-soft); }
   header .status[data-state="closed"], header .status[data-state="error"] { color: var(--err); }
   #fullscreen {
-    font: inherit; font-size: 12px; color: var(--ink); background: #2c241f; border: 1px solid var(--edge);
-    border-radius: 4px; padding: 3px 8px;
+    font: inherit; font-size: 12px; color: var(--ink); background: var(--panel-2); border: 1px solid var(--edge);
+    border-radius: 8px; padding: 4px 9px;
   }
+  #fullscreen:hover { border-color: rgba(160,107,255,.4); background: #21182f; }
   /* Two thumbs, one button cluster. Sticks own the bottom corners; the buttons
      live above the right thumb, where the hand already is. */
   main { position: relative; }
   .stick {
     position: absolute; bottom: 3vh; width: min(38vw, 200px); aspect-ratio: 1; border-radius: 50%;
-    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.05), rgba(255,255,255,.02) 60%, transparent 70%);
-    border: 1px solid rgba(233,223,207,.12);
+    background: radial-gradient(circle at 50% 50%, rgba(115,0,255,.10), rgba(115,0,255,.03) 58%, transparent 72%);
+    border: 1px solid rgba(255,255,255,.14);
+    box-shadow: inset 0 0 26px rgba(0,0,0,.35);
   }
   .stick[data-stick="left"] { left: 3vw; }
   .stick[data-stick="right"] { right: 3vw; }
-  .stick.is-held { border-color: rgba(224,168,66,.45); background: radial-gradient(circle at 50% 50%, rgba(224,168,66,.10), transparent 70%); }
+  .stick.is-held { border-color: rgba(160,107,255,.65); background: radial-gradient(circle at 50% 50%, rgba(115,0,255,.24), rgba(115,0,255,.06) 62%, transparent 75%); box-shadow: 0 0 26px rgba(115,0,255,.22), inset 0 0 26px rgba(0,0,0,.3); }
   .stick .knob {
     position: absolute; left: 50%; top: 50%; width: 34%; aspect-ratio: 1; border-radius: 50%;
-    background: rgba(233,223,207,.16); border: 1px solid rgba(233,223,207,.28);
+    background: rgba(244,241,250,.14); border: 1px solid rgba(244,241,250,.3);
+    box-shadow: 0 4px 14px rgba(0,0,0,.35);
     transform: translate(-50%, -50%); transition: transform .12s ease-out;
   }
-  .stick.is-held .knob { transition: none; background: rgba(224,168,66,.28); }
-  .stick .label { position: absolute; left: 0; right: 0; bottom: -1.4em; text-align: center; font-size: 11px; color: var(--dim); }
+  .stick.is-held .knob { transition: none; background: var(--accent); border-color: var(--accent-soft); }
+  .stick .label { position: absolute; left: 0; right: 0; bottom: -1.4em; text-align: center; font-size: 11px; letter-spacing: .12em; color: var(--faint); }
   .buttons {
     position: absolute; right: 3vw; bottom: calc(3vh + min(38vw, 200px) + 18px);
     display: grid; gap: 8px; grid-template-columns: repeat(2, auto);
@@ -60,28 +66,32 @@
   }
   .buttons button {
     font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--ink);
-    background: #241d19; border: 1px solid var(--edge); border-radius: 10px; padding: 12px 14px; min-width: 68px;
+    background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; padding: 12px 14px; min-width: 68px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
     touch-action: none;
   }
-  .buttons button.is-held { background: var(--accent); color: #1b120c; border-color: var(--accent); }
+  .buttons button:active, .buttons button.is-held { background: var(--accent); color: #ffffff; border-color: var(--accent-soft); box-shadow: 0 8px 22px rgba(115,0,255,.35); }
   .buttons button.face { min-width: 56px; border-radius: 50%; aspect-ratio: 1; padding: 0; font-size: 15px; }
-  .buttons button.trigger { background: #2a211c; }
+  .buttons button.trigger { background: var(--panel-2); }
   .buttons .spacer { visibility: hidden; }
   /* The system row (start/map) sits in the middle, out of the thumbs' way. */
   .system { position: absolute; left: 50%; bottom: 2.5vh; transform: translateX(-50%); display: flex; gap: 10px; }
   .system button {
-    font: inherit; font-size: 11px; color: var(--dim); background: #1c1714; border: 1px solid var(--edge);
+    font: inherit; font-size: 11px; letter-spacing: .08em; color: var(--dim); background: rgba(18,14,27,.9); border: 1px solid var(--edge);
     border-radius: 999px; padding: 8px 16px;
   }
-  .system button.is-held { color: #1b120c; background: var(--dim); }
+  .system button.is-held { color: #ffffff; background: var(--accent); border-color: var(--accent-soft); }
   #overlay {
     position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 14px; padding: 24px; text-align: center; background: rgba(11,9,8,.94); z-index: 5;
+    gap: 14px; padding: 24px; text-align: center; background: rgba(9,7,15,.95); z-index: 5;
   }
   #overlay p { margin: 0; color: var(--dim); max-width: 22em; }
   #overlay button, #overlay input, #code-form button {
-    font: inherit; color: var(--ink); background: #2c241f; border: 1px solid var(--edge); border-radius: 6px; padding: 10px 14px;
+    font: inherit; color: var(--ink); background: var(--panel-2); border: 1px solid var(--edge); border-radius: 10px; padding: 10px 14px;
   }
+  #overlay button:hover, #overlay input:focus { border-color: rgba(160,107,255,.5); outline: none; }
+  #code-form button { background: var(--accent); border-color: rgba(255,255,255,.16); color: #ffffff; font-weight: 600; }
+  #code-form button:hover { background: var(--accent-hover); }
   #code-form { display: flex; gap: 8px; }
   #code-input { width: 9em; text-align: center; letter-spacing: .2em; text-transform: uppercase; }
   @media (orientation: portrait) {

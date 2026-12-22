@@ -35,4 +35,6 @@ interface Options {
   umimic: boolean;
   /** The joystick icon beside the chat button: the game, with a phone as the controller. */
   isaac?: boolean;
+  /** Minecraft in the browser (webcraft), opened inside the site's modal. */
+  minecraft?: boolean;
 }

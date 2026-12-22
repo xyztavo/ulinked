@@ -42,215 +42,194 @@ export function landingEnabled({ search = '', webdriver = false, reducedMotion =
 
 export const LANDING_CSS = `
   .isaac-landing {
-    position: absolute; inset: 0; z-index: 6; overflow: hidden; background: #0a0806;
+    position: absolute; inset: 0; z-index: 6; overflow: hidden; background: #09070f;
     display: flex; align-items: center; justify-content: center;
-    font: 14px/1.4 system-ui, "Segoe UI", Roboto, sans-serif; color: #e9dfcf;
-    perspective: 900px; perspective-origin: 50% 46%;
+    font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #f4f1fa;
+    perspective: 1100px; perspective-origin: 50% 46%;
     transition: opacity ${TIMELINE.fade}ms linear;
     touch-action: manipulation;
   }
   .isaac-landing[hidden] { display: none !important; }
   .isaac-landing.is-gone { opacity: 0; pointer-events: none; }
   .isaac-landing__room {
-    position: relative; width: min(120vmin, 900px); aspect-ratio: 16 / 9;
+    position: relative; width: min(124vmin, 980px); aspect-ratio: 16 / 9;
     transform-style: preserve-3d;
     transform: translateZ(var(--push, 0px)) rotateX(var(--tiltX, 0deg)) rotateY(var(--tiltY, 0deg));
-    transition: transform ${TIMELINE.push}ms cubic-bezier(.62,.02,.72,.42);
+    transition: transform ${TIMELINE.push}ms cubic-bezier(.62, .02, .72, .42);
   }
   /* The camera walks into the doorway: past the frame, up and over. */
   .isaac-landing.is-entering .isaac-landing__room {
     transform: translateZ(1150px) translateY(-2%) rotateX(-4deg);
   }
   .isaac-landing__wall {
-    position: absolute; inset: 0; border: 2px solid #2a1f18; background:
-      radial-gradient(60% 55% at 50% 58%, rgba(224,168,66,.18), transparent 70%),
-      repeating-linear-gradient(90deg, #17120e 0 46px, #1c1611 46px 92px),
-      linear-gradient(#1a140f, #0d0a08);
-    box-shadow: inset 0 0 120px rgba(0,0,0,.85);
-    transform: translateZ(-260px);
+    position: absolute; inset: 0; border: 1px solid rgba(255,255,255,.06); background:
+      radial-gradient(56% 58% at 50% 54%, rgba(115,0,255,.16), transparent 72%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.022) 0 1px, transparent 1px 72px),
+      linear-gradient(#100c19, #07050c);
+    box-shadow: inset 0 0 140px rgba(0,0,0,.85);
+    transform: translateZ(-240px);
   }
   /* Two side walls give the room a real depth before anything moves. */
   .isaac-landing__side {
     position: absolute; top: -6%; height: 112%; width: 520px;
-    background: linear-gradient(90deg, rgba(0,0,0,.72), rgba(26,20,15,.55)),
-      repeating-linear-gradient(0deg, rgba(224,168,66,.05) 0 2px, transparent 2px 34px);
-    box-shadow: inset 0 0 90px rgba(0,0,0,.7);
+    background: linear-gradient(90deg, rgba(0,0,0,.72), rgba(18,13,28,.5)),
+      repeating-linear-gradient(0deg, rgba(160,107,255,.04) 0 1px, transparent 1px 38px);
+    box-shadow: inset 0 0 90px rgba(0,0,0,.75);
   }
   .isaac-landing__side--left { left: 0; transform-origin: left center; transform: rotateY(72deg) translateZ(-20px); }
   .isaac-landing__side--right { right: 0; transform-origin: right center; transform: rotateY(-72deg) translateZ(-20px); }
   .isaac-landing__floor {
     position: absolute; left: -6%; right: -6%; bottom: -34%; height: 46%;
     background:
-      repeating-linear-gradient(90deg, rgba(224,168,66,.06) 0 1px, transparent 1px 84px),
-      repeating-linear-gradient(0deg, rgba(224,168,66,.06) 0 1px, transparent 1px 44px),
-      linear-gradient(#0f0c0a, #060505);
+      repeating-linear-gradient(90deg, rgba(160,107,255,.05) 0 1px, transparent 1px 84px),
+      repeating-linear-gradient(0deg, rgba(160,107,255,.05) 0 1px, transparent 1px 44px),
+      linear-gradient(#0c0914, #050408);
     transform: rotateX(72deg); transform-origin: 50% 0;
-    box-shadow: 0 -30px 60px rgba(0,0,0,.7) inset;
+    box-shadow: 0 -30px 60px rgba(0,0,0,.72) inset;
   }
   .isaac-landing__door {
-    position: absolute; left: 50%; bottom: 26%; width: 22%; height: 46%;
+    position: absolute; left: 50%; bottom: 26%; width: 21%; height: 45%;
     transform: translateX(-50%) translateZ(0); transform-style: preserve-3d;
   }
   /* Four bars of the frame, in depth, so the doorway reads as an opening and not
      as a rectangle painted on the wall. */
-  .isaac-landing__frame { position: absolute; background: #2f251d; box-shadow: 0 0 0 2px #141110; }
+  .isaac-landing__frame { position: absolute; background: #1a1426; box-shadow: 0 0 0 1px rgba(255,255,255,.07); }
   .isaac-landing__frame--top { left: -10px; right: -10px; top: -10px; height: 10px; }
-  .isaac-landing__frame--bottom { left: -10px; right: -10px; bottom: -6px; height: 6px; background: #3a2c22; }
+  .isaac-landing__frame--bottom { left: -10px; right: -10px; bottom: -6px; height: 6px; background: #20182f; }
   .isaac-landing__frame--left, .isaac-landing__frame--right { top: -10px; bottom: -6px; width: 10px; }
   .isaac-landing__frame--left { left: -10px; }
   .isaac-landing__frame--right { right: -10px; }
   .isaac-landing__recess {
     position: absolute; inset: 0;
-    background: radial-gradient(60% 70% at 50% 80%, rgba(255,214,140,.28), #0a0705 70%);
-    box-shadow: inset 0 0 40px rgba(0,0,0,.9);
+    background: radial-gradient(60% 70% at 50% 78%, rgba(115,0,255,.38), #06040b 72%);
+    box-shadow: inset 0 0 44px rgba(0,0,0,.92);
   }
-  /* A strip of torch light leaking out under the door. */
+  /* A strip of light leaking out under the door. */
   .isaac-landing__door::after {
-    content: ""; position: absolute; left: 6%; right: 6%; bottom: -3px; height: 6px; border-radius: 50%;
-    background: radial-gradient(50% 100% at 50% 50%, rgba(255,214,140,.55), transparent 75%);
+    content: ""; position: absolute; left: 8%; right: 8%; bottom: -4px; height: 5px; border-radius: 50%;
+    background: radial-gradient(50% 100% at 50% 50%, rgba(167,120,255,.7), transparent 75%);
     filter: blur(3px);
   }
   .isaac-landing__glow {
     position: absolute; inset: -30%; opacity: 0;
-    background: radial-gradient(45% 50% at 50% 60%, rgba(255,222,150,.85), rgba(224,168,66,.25) 55%, transparent 75%);
+    background: radial-gradient(45% 50% at 50% 60%, rgba(167,120,255,.65), rgba(115,0,255,.22) 55%, transparent 75%);
     transition: opacity 420ms ease-out, transform 900ms ease-out;
-    transform: scale(.7); filter: blur(2px);
+    transform: scale(.75); filter: blur(4px);
   }
-  .isaac-landing.is-opening .isaac-landing__glow { opacity: 1; transform: scale(1.15); }
-  .isaac-landing.is-entering .isaac-landing__glow { opacity: 0; transform: scale(2.4); }
+  .isaac-landing.is-opening .isaac-landing__glow { opacity: 1; transform: scale(1.1); }
+  .isaac-landing.is-entering .isaac-landing__glow { opacity: 0; transform: scale(2.2); }
   .isaac-landing__leaf {
-    position: absolute; top: 0; bottom: 0; width: 50%; background:
-      linear-gradient(90deg, #3a2c22, #57432f 42%, #2c2119),
-      repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 2px, transparent 2px 18px);
-    border: 1px solid #5a4632; box-shadow: inset 0 0 30px rgba(0,0,0,.55), inset 0 0 0 1px rgba(224,168,66,.08);
-    transition: transform ${TIMELINE.open}ms cubic-bezier(.5,.05,.3,1);
+    position: absolute; top: 0; bottom: 0; width: 50%;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.05), transparent 30%),
+      linear-gradient(90deg, #15101f, #221934 50%, #120e1c);
+    border: 1px solid rgba(160,107,255,.2);
+    box-shadow: inset 0 0 34px rgba(0,0,0,.55);
+    transition: transform ${TIMELINE.open}ms cubic-bezier(.5, .05, .3, 1);
   }
-  .isaac-landing__leaf--left { left: 0; transform-origin: left center; border-radius: 3px 0 0 0; }
-  .isaac-landing__leaf--right { right: 0; transform-origin: right center; border-radius: 0 3px 0 0; }
+  .isaac-landing__leaf--left { left: 0; transform-origin: left center; border-radius: 2px 0 0 0; }
+  .isaac-landing__leaf--right { right: 0; transform-origin: right center; border-radius: 0 2px 0 0; }
   .isaac-landing__leaf::after {
-    content: ""; position: absolute; top: 48%; width: 8px; height: 8px; border-radius: 50%;
-    background: #c9a961; box-shadow: 0 0 6px rgba(224,168,66,.6);
+    content: ""; position: absolute; top: 48%; width: 6px; height: 6px; border-radius: 50%;
+    background: #a678ff; box-shadow: 0 0 10px rgba(115,0,255,.8);
   }
-  .isaac-landing__leaf--left::after { right: 10px; }
-  .isaac-landing__leaf--right::after { left: 10px; }
-  .isaac-landing.is-opening .isaac-landing__leaf--left { transform: rotateY(-96deg); }
-  .isaac-landing.is-opening .isaac-landing__leaf--right { transform: rotateY(96deg); }
+  .isaac-landing__leaf--left::after { right: 9px; }
+  .isaac-landing__leaf--right::after { left: 9px; }
+  .isaac-landing.is-opening .isaac-landing__leaf--left { transform: rotateY(-88deg); }
+  .isaac-landing.is-opening .isaac-landing__leaf--right { transform: rotateY(88deg); }
   .isaac-landing__title {
-    position: absolute; left: 0; right: 0; top: 12%; text-align: center; transform: translateZ(40px);
-    letter-spacing: .34em; text-transform: uppercase; font-size: clamp(15px, 3.4vmin, 26px);
-    color: #d7c9a7; text-shadow: 0 2px 0 #120d0a, 0 0 22px rgba(224,168,66,.25);
+    position: absolute; left: 0; right: 0; top: 15%; text-align: center; transform: translateZ(40px);
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif; font-weight: 600; line-height: 1.2;
+    letter-spacing: .26em; text-transform: uppercase; font-size: clamp(17px, 3.6vmin, 28px);
+    color: #f4f1fa; text-shadow: 0 2px 24px rgba(115,0,255,.3);
   }
   .isaac-landing__sub {
-    position: absolute; left: 0; right: 0; top: calc(12% + 2.4em); text-align: center; transform: translateZ(30px);
-    color: #7d7263; font-size: clamp(10px, 1.7vmin, 13px); letter-spacing: .12em;
+    position: absolute; left: 0; right: 0; top: calc(15% + clamp(30px, 5vmin, 48px)); text-align: center; transform: translateZ(30px);
+    color: #9b93ac; font-size: clamp(10px, 1.6vmin, 12px); letter-spacing: .14em; text-transform: uppercase;
   }
   .isaac-landing__cta {
-    position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%) translateZ(130px);
+    position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%) translateZ(120px);
     display: flex; align-items: center; justify-content: center;
   }
   .isaac-landing__halo {
-    position: absolute; left: 50%; top: 50%; width: 150%; height: 260%; transform: translate(-50%, -50%);
-    background: radial-gradient(50% 50% at 50% 50%, rgba(255,205,110,.55), rgba(224,168,66,.22) 45%, transparent 72%);
-    filter: blur(10px); animation: isaac-halo 2.8s ease-in-out infinite; pointer-events: none;
-  }
-  @keyframes isaac-halo {
-    0%, 100% { opacity: .6; transform: translate(-50%, -50%) scale(.92); }
-    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+    position: absolute; left: 50%; top: 50%; width: 160%; height: 260%; transform: translate(-50%, -50%);
+    background: radial-gradient(50% 50% at 50% 50%, rgba(115,0,255,.32), transparent 72%);
+    filter: blur(14px); pointer-events: none;
   }
   .isaac-landing__enter {
-    --lift: 11px;
     position: relative; isolation: isolate; overflow: hidden;
-    min-width: 178px; min-height: 60px; padding: 16px 40px;
-    font: inherit; font-size: 16px; font-weight: 800; letter-spacing: .26em; text-transform: uppercase;
-    color: #23170c; border: 0; border-radius: 14px; cursor: pointer;
-    background: linear-gradient(#ffdf9a 0%, #e9b452 38%, #d09a33 62%, #a8761f 100%);
+    min-width: 180px; min-height: 54px; padding: 15px 42px;
+    font: inherit; font-size: 14px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+    color: #ffffff; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; cursor: pointer;
+    background: #7300ff;
     box-shadow:
-      inset 0 2px 0 rgba(255,255,255,.75),
-      inset 0 -3px 6px rgba(90,58,10,.55),
-      0 var(--lift) 0 #6d4a17,
-      0 calc(var(--lift) + 2px) 0 #56380f,
-      0 calc(var(--lift) + 14px) 30px rgba(0,0,0,.62);
-    text-shadow: 0 1px 0 rgba(255,255,255,.35);
-    transition: transform 120ms cubic-bezier(.2,.9,.3,1), box-shadow 120ms cubic-bezier(.2,.9,.3,1), filter 160ms ease-out;
-    animation: isaac-breathe 3.4s ease-in-out infinite;
+      inset 0 1px 0 rgba(255,255,255,.22),
+      0 1px 0 rgba(0,0,0,.4),
+      0 12px 34px rgba(115,0,255,.4);
+    transition: transform 140ms ease-out, background 140ms ease-out, box-shadow 140ms ease-out;
   }
-  /* The gloss that sweeps across the slab. */
-  .isaac-landing__enter::before {
-    content: ""; position: absolute; inset: -60% -40%; z-index: -1;
-    background: linear-gradient(112deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%);
-    transform: translateX(-70%); animation: isaac-shine 3.6s ease-in-out infinite;
+  .isaac-landing__enter:hover {
+    background: #821dff;
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.24),
+      0 1px 0 rgba(0,0,0,.4),
+      0 16px 42px rgba(115,0,255,.5);
   }
-  .isaac-landing__enter::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: linear-gradient(180deg, rgba(255,255,255,.35), transparent 42%);
-  }
-  @keyframes isaac-shine { 0%, 52% { transform: translateX(-80%); } 78%, 100% { transform: translateX(80%); } }
-  @keyframes isaac-breathe {
-    0%, 100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-2px) scale(1.012); }
-  }
-  .isaac-landing__enter:hover { filter: brightness(1.07) saturate(1.05); }
-  .isaac-landing__enter:focus-visible { outline: 3px solid #ffeec2; outline-offset: 8px; }
+  .isaac-landing__enter:focus-visible { outline: 2px solid #b78cff; outline-offset: 4px; }
   .isaac-landing__enter.is-pressed, .isaac-landing__enter:active {
-    --lift: 3px;
-    animation: none;
-    transform: translateY(8px) scale(.985);
-    box-shadow:
-      inset 0 2px 0 rgba(255,255,255,.5),
-      inset 0 -2px 8px rgba(90,58,10,.6),
-      0 var(--lift) 0 #6d4a17,
-      0 calc(var(--lift) + 10px) 18px rgba(0,0,0,.5);
+    transform: translateY(1px) scale(.985);
+    background: #6600e0;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,.3), 0 6px 18px rgba(115,0,255,.32);
   }
-  .isaac-landing__enter.is-pressed::before { animation: none; transform: translateX(0); opacity: .8; }
   .isaac-landing__hint {
     position: absolute; left: 0; right: 0; bottom: 2.5%; text-align: center; transform: translateZ(20px);
-    color: #7d7263; font-size: clamp(10px, 1.6vmin, 12px);
+    color: #7e768f; font-size: clamp(10px, 1.5vmin, 12px);
   }
   .isaac-landing__hint kbd {
-    font: inherit; background: #241d19; border: 1px solid #3a2f27; border-radius: 3px; padding: 1px 5px;
+    font: inherit; background: #15101f; border: 1px solid rgba(236,237,238,.15); border-radius: 4px; padding: 1px 6px; color: #cfc7e0;
   }
   .isaac-landing__pad {
     position: absolute; right: 14px; bottom: 12px; transform: translateZ(80px);
-    display: grid; place-items: center; width: 46px; height: 46px; padding: 0;
-    color: #e9dfcf; background: rgba(36,29,25,.92); border: 1px solid #3a2f27; border-radius: 50%;
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    color: #f4f1fa; background: rgba(17,13,26,.92); border: 1px solid rgba(236,237,238,.15); border-radius: 50%;
     cursor: pointer; transition: transform 140ms ease-out, background 140ms ease-out, color 140ms ease-out, border-color 140ms;
   }
-  .isaac-landing__pad svg { width: 22px; height: 22px; }
-  .isaac-landing__pad:hover { background: #3a2c22; transform: translateZ(80px) scale(1.06); }
-  .isaac-landing__pad.is-connected { color: #9ada86; border-color: #3d6b34; }
+  .isaac-landing__pad svg { width: 21px; height: 21px; }
+  .isaac-landing__pad:hover { background: #221935; border-color: rgba(160,107,255,.45); color: #c3a6ff; transform: translateZ(80px) scale(1.05); }
+  .isaac-landing__pad.is-connected { color: #c3a6ff; border-color: rgba(115,0,255,.65); }
   .isaac-landing__pad.is-connected::after {
-    content: ""; position: absolute; right: -1px; top: -1px; width: 11px; height: 11px; border-radius: 50%;
-    background: #79b36a; box-shadow: 0 0 0 2px #14110f, 0 0 8px rgba(121,179,106,.9);
+    content: ""; position: absolute; right: 0; top: 0; width: 10px; height: 10px; border-radius: 50%;
+    background: #9d6bff; box-shadow: 0 0 0 2px #0c0913, 0 0 8px rgba(115,0,255,.9);
   }
   .isaac-landing__pad[hidden] { display: none !important; }
   /* The phone QR sits in the corner of the room: scan it before walking in and the
      phone is already player one. */
   .isaac-landing__scan {
     position: absolute; left: 14px; bottom: 12px; transform: translateZ(80px);
-    display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px;
-    background: rgba(20,17,15,.94); border: 1px solid #3a2f27; border-radius: 12px;
-    box-shadow: 0 10px 26px rgba(0,0,0,.5);
+    display: flex; align-items: center; gap: 12px; padding: 9px 14px 9px 9px;
+    background: rgba(14,11,21,.94); border: 1px solid rgba(236,237,238,.15); border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.5);
   }
   .isaac-landing__scan[hidden] { display: none !important; }
-  .isaac-landing__scan-qr { display: grid; place-items: center; width: 88px; height: 88px; background: #f4e7c8; border-radius: 6px; overflow: hidden; }
-  .isaac-landing__scan-qr svg { width: 88px; height: 88px; display: block; }
-  .isaac-landing__scan-text { display: flex; flex-direction: column; gap: 2px; max-width: 13em; }
-  .isaac-landing__scan-text strong { font-size: 12px; font-weight: 600; color: #e9dfcf; }
-  .isaac-landing__scan-text span { font-size: 11px; color: #7d7263; }
+  .isaac-landing__scan-qr { display: grid; place-items: center; width: 86px; height: 86px; background: #ffffff; border-radius: 9px; overflow: hidden; padding: 3px; box-sizing: border-box; }
+  .isaac-landing__scan-qr svg { width: 80px; height: 80px; display: block; }
+  .isaac-landing__scan-text { display: flex; flex-direction: column; gap: 3px; max-width: 14em; }
+  .isaac-landing__scan-text strong { font-size: 12px; font-weight: 600; color: #f4f1fa; }
+  .isaac-landing__scan-text span { font-size: 11px; color: #9b93ac; }
   .isaac-landing__scan-code {
-    font-family: ui-monospace, Consolas, monospace; font-size: 15px !important; letter-spacing: .22em;
-    color: #e0a842 !important; user-select: all;
+    font-family: ui-monospace, Consolas, monospace; font-size: 14px !important; letter-spacing: .22em;
+    color: #b794ff !important; user-select: all;
   }
   @media (max-width: 900px), (max-height: 520px) {
     .isaac-landing__scan { display: none; }
   }
   .isaac-landing__vignette {
     position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(70% 65% at 50% 50%, transparent 40%, rgba(0,0,0,.72) 100%);
+    background: radial-gradient(70% 65% at 50% 50%, transparent 42%, rgba(0,0,0,.72) 100%);
   }
   @media (prefers-reduced-motion: reduce) {
     .isaac-landing__room, .isaac-landing__leaf, .isaac-landing, .isaac-landing__glow { transition-duration: 1ms !important; }
-    .isaac-landing__enter, .isaac-landing__enter::before, .isaac-landing__halo { animation: none !important; }
   }
 `;
 

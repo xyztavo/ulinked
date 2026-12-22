@@ -52,23 +52,43 @@ export function MessageBubble({
   return (
     <motion.div
       animate={{ opacity: 1, x: 0 }}
-      initial={{ opacity: 0, x: -12 }}
-      transition={{ duration: 0.28 }}
+      className="max-w-[82%]"
+      initial={{ opacity: 0, x: -10 }}
+      transition={{ duration: 0.24 }}
       onAnimationComplete={() => setShowBubble(true)}
     >
-      <div className="rounded-2xl p-2 px-3 max-w-[80%] break-words bg-default-100 text-foreground">
+      <div className="break-words rounded-2xl rounded-bl-md border border-foreground/15 bg-transparent px-3.5 py-2 text-[13px] leading-relaxed text-foreground">
         {showBubble ? (
           <ReactMarkdown
             components={{
               a: ({ children, ...props }) => (
                 <a
-                  className="text-primary underline hover:opacity-80"
+                  className="text-primary underline decoration-primary/50 underline-offset-2 hover:opacity-80"
                   rel="noopener noreferrer"
                   target="_blank"
                   {...props}
                 >
                   {children}
                 </a>
+              ),
+              code: ({ children, ...props }) => (
+                <code
+                  className="rounded bg-primary/15 px-1 py-0.5 font-mono text-[12px] text-primary"
+                  {...props}
+                >
+                  {children}
+                </code>
+              ),
+              p: ({ children }) => (
+                <p className="my-0 first:mt-0 last:mb-0">{children}</p>
+              ),
+              ul: ({ children }) => (
+                <ul className="my-1 list-disc space-y-1 pl-4">{children}</ul>
+              ),
+              ol: ({ children }) => (
+                <ol className="my-1 list-decimal space-y-1 pl-4">
+                  {children}
+                </ol>
               ),
             }}
           >

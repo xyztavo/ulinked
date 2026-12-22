@@ -14,52 +14,54 @@ export const PANEL_CSS_ID = 'isaac-phone-panel-css';
 export const PANEL_CSS = `
   .isaac-padpanel {
     position: fixed; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center;
-    background: rgba(6, 5, 4, .72); backdrop-filter: blur(2px);
-    font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; color: #e9dfcf;
+    background: rgba(5, 4, 9, .76); backdrop-filter: blur(4px);
+    font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; color: #f4f1fa;
   }
   .isaac-padpanel[hidden] { display: none !important; }
   .isaac-padpanel__card {
-    width: min(92vw, 380px); max-height: 92vh; overflow: auto; background: #211b17;
-    border: 1px solid #3a2f27; border-radius: 10px; padding: 16px 18px 14px;
-    box-shadow: 0 24px 60px rgba(0,0,0,.6);
+    width: min(92vw, 380px); max-height: 92vh; overflow: auto; background: #0e0b15;
+    border: 1px solid rgba(236,237,238,.15); border-radius: 12px; padding: 18px 18px 16px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.04);
   }
-  .isaac-padpanel__card h2 { margin: 0 0 2px; font-size: 15px; letter-spacing: .04em; display: flex; align-items: center; gap: 8px; }
-  .isaac-padpanel__icon { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: #2c241f; color: #e0a842; }
-  .isaac-padpanel__icon svg { width: 17px; height: 17px; }
-  .isaac-padpanel__lead { margin: 0 0 12px; color: #a1937f; font-size: 12px; }
-  .isaac-padpanel__qr { display: flex; justify-content: center; margin: 4px 0 10px; }
-  .isaac-padpanel__qr svg { width: min(60vw, 232px); height: auto; border-radius: 6px; image-rendering: pixelated; }
-  .isaac-padpanel__qr[data-empty="1"] { color: #a1937f; font-size: 12px; text-align: center; }
+  .isaac-padpanel__card h2 { margin: 0 0 4px; font-size: 16px; letter-spacing: .01em; display: flex; align-items: center; gap: 9px; }
+  .isaac-padpanel__icon { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: rgba(115,0,255,.18); color: #b794ff; }
+  .isaac-padpanel__icon svg { width: 18px; height: 18px; }
+  .isaac-padpanel__lead { margin: 0 0 14px; color: #9b93ac; font-size: 12px; }
+  .isaac-padpanel__qr { display: flex; justify-content: center; margin: 4px 0 12px; }
+  .isaac-padpanel__qr svg { width: min(60vw, 228px); height: auto; border-radius: 10px; image-rendering: pixelated; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  .isaac-padpanel__qr[data-empty="1"] { color: #9b93ac; font-size: 12px; text-align: center; }
   .isaac-padpanel__code {
-    text-align: center; font-family: ui-monospace, Consolas, monospace; font-size: 26px; letter-spacing: .3em;
-    color: #e0a842; margin: 0 0 4px; user-select: all;
+    text-align: center; font-family: ui-monospace, Consolas, monospace; font-size: 24px; letter-spacing: .3em;
+    color: #b794ff; margin: 0 0 4px; user-select: all;
   }
-  .isaac-padpanel__status { text-align: center; font-size: 12px; color: #a1937f; min-height: 1.4em; }
-  .isaac-padpanel__status[data-state="paired"] { color: #79b36a; }
-  .isaac-padpanel__status[data-state="error"], .isaac-padpanel__status[data-state="closed"] { color: #d24d3f; }
-  .isaac-padpanel__row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+  .isaac-padpanel__status { text-align: center; font-size: 12px; color: #9b93ac; min-height: 1.4em; }
+  .isaac-padpanel__status[data-state="paired"] { color: #b794ff; }
+  .isaac-padpanel__status[data-state="error"], .isaac-padpanel__status[data-state="closed"] { color: #ff7a7a; }
+  .isaac-padpanel__row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
   .isaac-padpanel button {
-    font: inherit; font-size: 12px; color: #e9dfcf; background: #2c241f; border: 1px solid #3a2f27;
-    border-radius: 6px; padding: 7px 12px; cursor: pointer;
+    font: inherit; font-size: 12px; font-weight: 500; color: #f4f1fa; background: #171122; border: 1px solid rgba(236,237,238,.15);
+    border-radius: 12px; padding: 8px 13px; cursor: pointer; transition: background 140ms, border-color 140ms, transform 140ms;
   }
-  .isaac-padpanel button:hover { background: #372c25; }
-  .isaac-padpanel button.primary { background: #e0a842; color: #1b120c; border-color: #e0a842; font-weight: 600; }
-  .isaac-padpanel__keys { margin: 12px 0 0; padding: 10px 12px; background: #1a1512; border-radius: 8px; color: #a1937f; font-size: 11.5px; }
-  .isaac-padpanel__keys b { color: #e9dfcf; font-weight: 600; }
-  .isaac-padpanel__note { margin: 10px 0 0; color: #7d7263; font-size: 11px; text-align: center; }
+  .isaac-padpanel button:hover { background: #21182f; border-color: rgba(160,107,255,.35); }
+  .isaac-padpanel button:active { transform: translateY(1px); }
+  .isaac-padpanel button.primary { background: #7300ff; color: #ffffff; border-color: rgba(255,255,255,.16); font-weight: 600; }
+  .isaac-padpanel button.primary:hover { background: #821dff; }
+  .isaac-padpanel__keys { margin: 14px 0 0; padding: 10px 12px; background: #0a0810; border: 1px solid rgba(255,255,255,.06); border-radius: 10px; color: #9b93ac; font-size: 11.5px; }
+  .isaac-padpanel__keys b { color: #f4f1fa; font-weight: 600; }
+  .isaac-padpanel__note { margin: 10px 0 0; color: #726b80; font-size: 11px; text-align: center; }
   /* Icon only (Lucide's joystick): the words live in the label and the tooltip. */
   .isaac-padbtn {
     position: fixed; right: 8px; bottom: 8px; z-index: 7; display: grid; place-items: center;
-    width: 44px; height: 44px; padding: 0; color: #e9dfcf; background: rgba(33,27,23,.88);
-    border: 1px solid #3a2f27; border-radius: 50%; cursor: pointer; opacity: .85;
-    transition: transform 140ms ease-out, opacity 140ms ease-out, color 140ms, border-color 140ms;
+    width: 44px; height: 44px; padding: 0; color: #f4f1fa; background: rgba(14,11,21,.9);
+    border: 1px solid rgba(255,255,255,.12); border-radius: 50%; cursor: pointer; opacity: .88;
+    transition: transform 140ms ease-out, opacity 140ms ease-out, color 140ms, border-color 140ms, background 140ms;
   }
   .isaac-padbtn svg { width: 21px; height: 21px; }
-  .isaac-padbtn:hover { opacity: 1; transform: scale(1.06); }
-  .isaac-padbtn[data-state="paired"] { color: #9ada86; border-color: #3d6b34; opacity: 1; }
+  .isaac-padbtn:hover { opacity: 1; transform: scale(1.05); background: #1f1730; border-color: rgba(160,107,255,.4); color: #c3a6ff; }
+  .isaac-padbtn[data-state="paired"] { color: #c3a6ff; border-color: rgba(115,0,255,.65); opacity: 1; }
   .isaac-padbtn[data-state="paired"]::after {
-    content: ""; position: absolute; right: 1px; top: 1px; width: 10px; height: 10px; border-radius: 50%;
-    background: #79b36a; box-shadow: 0 0 0 2px #14110f, 0 0 8px rgba(121,179,106,.9);
+    content: ""; position: absolute; right: 0; top: 0; width: 10px; height: 10px; border-radius: 50%;
+    background: #9d6bff; box-shadow: 0 0 0 2px #0c0913, 0 0 8px rgba(115,0,255,.9);
   }
 `;
 
@@ -130,7 +132,7 @@ export function createPhonePanel(opts = {}) {
     const invite = controller.inviteUrl();
     try {
       qrBox.dataset.empty = '0';
-      qrBox.innerHTML = renderQrSvg(invite, { title: 'Phone controller link', ...qrOptions });
+      qrBox.innerHTML = renderQrSvg(invite, { title: 'Phone controller link', light: '#ffffff', dark: '#0b0812', ...qrOptions });
     } catch (e) {
       // A URL too long for the encoder is worth saying out loud rather than
       // showing an empty box.
@@ -192,40 +194,41 @@ export function createPhonePanel(opts = {}) {
 // first frame of the run.
 export const START_MODAL_CSS = `
   .isaac-start { position: fixed; inset: 0; z-index: 9; display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(60% 60% at 50% 45%, rgba(10,8,6,.72), rgba(6,5,4,.92)); backdrop-filter: blur(3px);
-    font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; color: #e9dfcf;
-    animation: isaac-start-in 220ms ease-out both; }
+    background: radial-gradient(60% 60% at 50% 45%, rgba(15,11,24,.78), rgba(5,4,9,.94)); backdrop-filter: blur(5px);
+    font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; color: #f4f1fa;
+    animation: isaac-start-in 200ms ease-out both; }
   .isaac-start[hidden] { display: none !important; }
   @keyframes isaac-start-in { from { opacity: 0; } to { opacity: 1; } }
   .isaac-start__card {
-    width: min(92vw, 420px); text-align: center; padding: 22px 22px 18px;
-    background: linear-gradient(#241d19, #1b1512); border: 1px solid #3a2f27; border-radius: 16px;
-    box-shadow: 0 30px 70px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.05);
-    animation: isaac-start-card 260ms cubic-bezier(.2,.9,.3,1) both;
+    width: min(92vw, 420px); text-align: center; padding: 24px 22px 20px;
+    background: linear-gradient(#100c19, #0c0913); border: 1px solid rgba(236,237,238,.15); border-radius: 12px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,255,255,.05);
+    animation: isaac-start-card 240ms cubic-bezier(.2,.9,.3,1) both;
   }
-  @keyframes isaac-start-card { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
-  .isaac-start__title { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 0 0 4px; font-size: 17px; letter-spacing: .02em; }
-  .isaac-start__title span.icon { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #2c241f; color: #e0a842; }
+  @keyframes isaac-start-card { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+  .isaac-start__title { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 6px; font-size: 18px; letter-spacing: .01em; }
+  .isaac-start__title span.icon { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: rgba(115,0,255,.18); color: #b794ff; }
   .isaac-start__title svg { width: 19px; height: 19px; }
-  .isaac-start__lead { margin: 0 0 14px; color: #a1937f; font-size: 12.5px; }
-  .isaac-start__qr { display: grid; place-items: center; margin: 0 auto 10px; width: min(58vw, 230px); height: min(58vw, 230px);
-    background: #f4e7c8; border-radius: 10px; padding: 10px; box-sizing: border-box; }
+  .isaac-start__lead { margin: 0 0 16px; color: #9b93ac; font-size: 12.5px; }
+  .isaac-start__qr { display: grid; place-items: center; margin: 0 auto 12px; width: min(58vw, 226px); height: min(58vw, 226px);
+    background: #ffffff; border-radius: 12px; padding: 10px; box-sizing: border-box; }
   .isaac-start__qr svg { width: 100%; height: 100%; display: block; }
-  .isaac-start__qr[data-empty="1"] { background: #241d19; color: #a1937f; font-size: 12px; padding: 18px; }
-  .isaac-start__code { font-family: ui-monospace, Consolas, monospace; font-size: 22px; letter-spacing: .3em; color: #e0a842; margin: 0 0 2px; user-select: all; }
-  .isaac-start__hint { margin: 0 0 16px; color: #7d7263; font-size: 11.5px; }
+  .isaac-start__qr[data-empty="1"] { background: #120e1b; color: #9b93ac; font-size: 12px; padding: 18px; }
+  .isaac-start__code { font-family: ui-monospace, Consolas, monospace; font-size: 22px; letter-spacing: .3em; color: #b794ff; margin: 0 0 4px; user-select: all; }
+  .isaac-start__hint { margin: 0 0 18px; color: #7e768f; font-size: 11.5px; }
   .isaac-start__row { display: flex; flex-direction: column; gap: 8px; }
-  .isaac-start button { font: inherit; border-radius: 10px; cursor: pointer; padding: 13px 18px; border: 1px solid #3a2f27; background: #2c241f; color: #e9dfcf; }
+  .isaac-start button { font: inherit; border-radius: 12px; cursor: pointer; padding: 13px 18px; border: 1px solid rgba(236,237,238,.15); background: #171122; color: #f4f1fa; transition: background 140ms, border-color 140ms, transform 140ms; }
+  .isaac-start button:hover { background: #21182f; border-color: rgba(160,107,255,.35); }
+  .isaac-start button:active { transform: translateY(1px); }
   .isaac-start button.primary {
-    --lift: 6px; border: 0; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #23170c;
-    background: linear-gradient(#ffdf9a, #e9b452 40%, #c8902c);
-    box-shadow: inset 0 2px 0 rgba(255,255,255,.7), 0 var(--lift) 0 #6d4a17, 0 calc(var(--lift) + 8px) 20px rgba(0,0,0,.5);
-    transition: transform 120ms cubic-bezier(.2,.9,.3,1), box-shadow 120ms cubic-bezier(.2,.9,.3,1);
+    border: 1px solid rgba(255,255,255,.16); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #ffffff;
+    background: #7300ff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 12px 32px rgba(115,0,255,.36);
   }
-  .isaac-start button.primary:hover { filter: brightness(1.06); }
-  .isaac-start button.primary:active { --lift: 2px; transform: translateY(4px); }
-  .isaac-start button.ghost { background: transparent; color: #a1937f; font-size: 12px; border-color: transparent; }
-  .isaac-start button.ghost:hover { color: #e9dfcf; }
+  .isaac-start button.primary:hover { background: #821dff; }
+  .isaac-start button.primary:active { transform: translateY(1px) scale(.99); background: #6600e0; }
+  .isaac-start button.ghost { background: transparent; color: #9b93ac; font-size: 12px; border-color: transparent; }
+  .isaac-start button.ghost:hover { color: #f4f1fa; background: transparent; }
   @media (prefers-reduced-motion: reduce) { .isaac-start, .isaac-start__card { animation: none; } }
 `;
 
@@ -271,7 +274,7 @@ export function createStartModal(opts = {}) {
     codeEl.textContent = snapshot.room;
     try {
       qrBox.dataset.empty = '0';
-      qrBox.innerHTML = renderQrSvg(controller.inviteUrl(), { title: 'Phone controller link' });
+      qrBox.innerHTML = renderQrSvg(controller.inviteUrl(), { title: 'Phone controller link', light: '#ffffff', dark: '#0b0812' });
     } catch (e) {
       qrBox.dataset.empty = '1';
       qrBox.textContent = `Could not draw the QR code (${e.message})`;
