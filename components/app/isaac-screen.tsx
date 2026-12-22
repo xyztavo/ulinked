@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ExternalLink, Github, Joystick, Pickaxe } from "lucide-react";
+import { ArrowLeft, Github, Joystick, Pickaxe } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@heroui/button";
 
@@ -227,12 +227,12 @@ export function IsaacScreen({
           )}
           <a
             className="inline-flex h-10 items-center gap-2 rounded-xl border border-foreground/15 bg-transparent px-3 text-xs font-medium text-foreground/70 transition-colors hover:border-primary hover:bg-primary hover:text-white"
-            href={credits.isaac.site}
+            href={credits.isaac.repo}
             rel="noreferrer"
             target="_blank"
           >
-            <ExternalLink size={14} />
-            Isaac original
+            <Github size={14} />
+            Isaac no GitHub
           </a>
           <a
             aria-label={`${credits.author.name} no GitHub`}
@@ -242,7 +242,7 @@ export function IsaacScreen({
             target="_blank"
           >
             <Github size={14} />
-            GitHub
+            GitHub do chiikabu
           </a>
         </div>
         <div className="flex flex-wrap justify-end gap-2">

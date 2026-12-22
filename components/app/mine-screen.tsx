@@ -130,8 +130,8 @@ export function MineScreen({
           rel="noreferrer"
           target="_blank"
         >
-          <ExternalLink size={13} />
-          Webcraft original
+          <Github size={13} />
+          Webcraft no GitHub
         </a>
       </div>
     </div>
