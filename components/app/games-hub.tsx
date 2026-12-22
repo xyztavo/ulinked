@@ -120,11 +120,6 @@ export function GamesHub({
             })}
           </div>
         </div>
-
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-foreground/10 px-5 py-3 text-[11px] text-foreground/45 sm:px-7">
-          <span>O cubo gira para o lado do jogo escolhido</span>
-          <span className="hidden sm:inline">Esc para fechar</span>
-        </div>
       </div>
     </AppModal>
   );
