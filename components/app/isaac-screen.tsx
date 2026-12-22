@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Github, Joystick, Pickaxe } from "lucide-react";
+import { ArrowLeft, Gamepad2, Github, Joystick } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@heroui/button";
 
@@ -46,14 +46,12 @@ type LandingModule = {
 
 export function IsaacScreen({
   active,
-  showMinecraft,
   onBack,
-  onMinecraft,
+  onGames,
 }: {
   active: boolean;
-  showMinecraft: boolean;
   onBack: () => void;
-  onMinecraft: () => void;
+  onGames: () => void;
 }) {
   const [qr, setQr] = useState("");
   const [padUrl, setPadUrl] = useState("/isaac/pad.html");
@@ -177,6 +175,17 @@ export function IsaacScreen({
             Play with your phone as the controller
           </span>
         </div>
+        <div className="ml-auto flex shrink-0 items-center gap-2">
+          <button
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-foreground/15 bg-transparent px-3 text-xs text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-white"
+            title="Jogos"
+            type="button"
+            onClick={onGames}
+          >
+            <Gamepad2 size={14} />
+            <span className="hidden sm:inline">Jogos</span>
+          </button>
+        </div>
       </div>
 
       <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center gap-4 overflow-y-auto px-4 py-4 sm:gap-5">
@@ -215,16 +224,6 @@ export function IsaacScreen({
 
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-4 pb-5 pt-2 sm:px-8 sm:pb-7">
         <div className="flex flex-wrap items-center gap-2">
-          {showMinecraft && (
-            <button
-              className="inline-flex h-10 items-center gap-2 rounded-xl border border-foreground/15 bg-transparent px-4 text-xs font-semibold uppercase tracking-[.16em] text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-white"
-              type="button"
-              onClick={onMinecraft}
-            >
-              <Pickaxe size={15} />
-              Jogar Minecraft
-            </button>
-          )}
           <a
             className="inline-flex h-10 items-center gap-2 rounded-xl border border-foreground/15 bg-transparent px-3 text-xs font-medium text-foreground/70 transition-colors hover:border-primary hover:bg-primary hover:text-white"
             href={credits.isaac.repo}

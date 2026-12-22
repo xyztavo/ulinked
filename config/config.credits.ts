@@ -5,6 +5,9 @@ const credits = {
   minecraft: {
     repo: "https://github.com/chiikabu/webcraft",
   },
+  wosu: {
+    repo: "https://github.com/Mostlime12195/wosu",
+  },
 };
 
 export default credits;

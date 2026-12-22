@@ -91,6 +91,22 @@ Customize personalities in `config/config.umimic.ts` and tweak UI in `components
 
 The gallery supports albums with images and videos. Configure albums and media in `config/config.gallery.ts` — media are stored under `public/assets/` and rendered with a clean album layout.
 
+## 🎮 Games hub
+
+The joystick button opens the games hub: a grid of cover cards for every enabled
+game. Picking one rotates the 3D cube to that game's face; the **Jogos** tab on
+each game screen brings the hub back, and `Esc` returns to the site.
+
+- **The Binding of Isaac** — `/isaac` (phone controller via QR).
+- **Minecraft (webcraft)** — `mine.lunai.monster`, configured in `config/config.mine.ts`.
+- **wosu!** — `wosu.lunai.monster`, configured in `config/config.wosu.ts`
+  (forked from [Mostlime12195/wosu](https://github.com/Mostlime12195/wosu) and
+  deployed as a Cloudflare Worker from its `wrangler.toml`).
+
+Enable or disable each one in `config/config.ts`, and edit the card metadata
+(cover, title, tag, description) in `config/config.games.ts`. Covers live in
+`public/assets/games/`.
+
 ## 📝 Blog
 
 Built-in blog support uses markdown posts and simple components under `components/blog/`. Enable the blog in `config/config.ts` and add posts in the `app/` routes or the `blog` folder depending on your setup.

@@ -93,19 +93,6 @@
   will-change: transform;
 }
 
-/* Turning the room so the wanted wall faces the camera. */
-.scene-cube[data-scene="site"] {
-  transform: rotateY(0deg);
-}
-
-.scene-cube[data-scene="isaac"] {
-  transform: rotateY(90deg);
-}
-
-.scene-cube[data-scene="mine"] {
-  transform: rotateY(180deg);
-}
-
 .scene-face {
   position: absolute;
   inset: 0;
@@ -129,6 +116,10 @@
 
 .scene-face--mine {
   transform: translateZ(var(--scene-p)) rotateY(180deg);
+}
+
+.scene-face--wosu {
+  transform: translateX(calc(var(--scene-p) * -1)) rotateY(90deg);
 }
 
 @media (prefers-reduced-motion: reduce) {

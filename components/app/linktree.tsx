@@ -74,12 +74,13 @@ export default function Linktree({
         <div className="flex flex-row gap-4 justify-center items-center">
           {/* AI Mimic Button */}
           {config.options.umimic && <UMimic />}
-          {/* Games: full-screen 3D cube for Isaac and Minecraft */}
+          {/* Games: hub with covers, opens a game face on the 3D cube */}
           {(config.options.isaac !== false ||
-            config.options.minecraft !== false) && (
+            config.options.minecraft !== false ||
+            config.options.wosu !== false) && (
             <Button
               isIconOnly
-              aria-label="Games — The Binding of Isaac and Minecraft"
+              aria-label="Games"
               className="shadow-custom hover:text-white bg-transparent hover:bg-primary"
               title="Games"
               onPress={() => onOpenGames?.()}

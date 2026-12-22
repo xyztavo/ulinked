@@ -1,0 +1,53 @@
+import mine from "./config.mine";
+import wosu from "./config.wosu";
+import credits from "./config.credits";
+
+export type GameId = "isaac" | "minecraft" | "wosu";
+
+export type GameEntry = {
+  id: GameId;
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  tag: string;
+  repo: string;
+  url?: string;
+};
+
+const games: GameEntry[] = [
+  {
+    id: "isaac",
+    title: "The Binding of Isaac",
+    subtitle: "Repentance+ no navegador",
+    description:
+      "O roguelike original compilado para WebAssembly, com controle pelo celular via QR code.",
+    image: "/assets/games/isaac.webp",
+    tag: "Roguelike",
+    repo: credits.isaac.repo,
+  },
+  {
+    id: "minecraft",
+    title: "Minecraft",
+    subtitle: "Java Edition 26.3",
+    description:
+      "Webcraft: o Minecraft Java no navegador, com mods, shaders e multiplayer.",
+    image: "/assets/games/minecraft.webp",
+    tag: "Sandbox",
+    repo: credits.minecraft.repo,
+    url: mine.url,
+  },
+  {
+    id: "wosu",
+    title: "wosu!",
+    subtitle: "osu! no navegador",
+    description:
+      "Clique nos círculos no ritmo da música. Baixe beatmaps ou envie seus arquivos .osz.",
+    image: "/assets/games/wosu.webp",
+    tag: "Ritmo",
+    repo: credits.wosu.repo,
+    url: wosu.url,
+  },
+];
+
+export default games;

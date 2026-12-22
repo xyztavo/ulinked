@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ExternalLink, Github, Maximize2, Pickaxe } from "lucide-react";
+import { ArrowLeft, ExternalLink, Gamepad2, Github, Maximize2, Pickaxe } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import credits from "@/config/config.credits";
@@ -9,9 +9,11 @@ import mine from "@/config/config.mine";
 export function MineScreen({
   active,
   onBack,
+  onGames,
 }: {
   active: boolean;
   onBack: () => void;
+  onGames: () => void;
 }) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [showFrame, setShowFrame] = useState(false);
@@ -74,6 +76,15 @@ export function MineScreen({
           </span>
         </div>
         <div className="ml-auto flex shrink-0 items-center gap-2">
+          <button
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-foreground/15 bg-transparent px-3 text-xs text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-white"
+            title="Jogos"
+            type="button"
+            onClick={onGames}
+          >
+            <Gamepad2 size={14} />
+            <span className="hidden sm:inline">Jogos</span>
+          </button>
           <a
             className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-foreground/15 bg-transparent px-3 text-xs text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-white"
             href={mine.url}

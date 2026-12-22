@@ -37,4 +37,6 @@ interface Options {
   isaac?: boolean;
   /** Minecraft in the browser (webcraft), opened inside the site's modal. */
   minecraft?: boolean;
+  /** wosu! (osu! in the browser), opened inside the site's modal. */
+  wosu?: boolean;
 }
