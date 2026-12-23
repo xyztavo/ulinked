@@ -11,7 +11,6 @@ import {
   Music2,
   Pickaxe,
   Play,
-  Swords,
 } from "lucide-react";
 import { useMemo, useState } from "react";
 
@@ -22,9 +21,6 @@ const GAME_ICONS: Record<GameId, LucideIcon> = {
   minecraft: Pickaxe,
   wosu: Music2,
   quaver: AudioLines,
-  "pokemon-boundless": Swords,
-  "pokemon-platinum": Swords,
-  "pokemon-heartfelt": Swords,
 };
 
 export function GamesHub({

@@ -45,16 +45,12 @@ const canIsaac = config.options.isaac !== false;
 const canMine = config.options.minecraft !== false;
 const canWosu = config.options.wosu !== false;
 const canQuaver = config.options.quaver !== false;
-const canNds = config.options.nds !== false;
 
 const GAME_ENABLED: Record<GameId, boolean> = {
   isaac: canIsaac,
   minecraft: canMine,
   wosu: canWosu,
   quaver: canQuaver,
-  "pokemon-boundless": canNds,
-  "pokemon-platinum": canNds,
-  "pokemon-heartfelt": canNds,
 };
 
 const availableGames = games.filter((game) => GAME_ENABLED[game.id]);
