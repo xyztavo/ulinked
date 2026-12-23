@@ -71,8 +71,8 @@
 /* ---- 3D scene: the camera sits inside a room, turning to another wall ------ */
 
 .scene-viewport {
-  /* 100vw / (2 * tan(30°)): wall width equals the hexagon's chord. */
-  --scene-p: 86.60254vw;
+  /* 100vw / (2 * tan(36°)): wall width equals the pentagon's chord. */
+  --scene-p: 68.8191vw;
   perspective: var(--scene-p);
   perspective-origin: 50% 50%;
 }
@@ -104,29 +104,25 @@
   -webkit-backface-visibility: hidden;
 }
 
-/* Walls of the hexagonal room, all facing inward at the camera. */
+/* Walls of the pentagonal room, all facing inward at the camera. */
 .scene-face--site {
   transform: rotateY(0deg) translateZ(calc(var(--scene-p) * -1));
 }
 
 .scene-face--isaac {
-  transform: rotateY(-60deg) translateZ(calc(var(--scene-p) * -1));
+  transform: rotateY(-72deg) translateZ(calc(var(--scene-p) * -1));
 }
 
 .scene-face--mine {
-  transform: rotateY(-120deg) translateZ(calc(var(--scene-p) * -1));
+  transform: rotateY(-144deg) translateZ(calc(var(--scene-p) * -1));
 }
 
 .scene-face--wosu {
-  transform: rotateY(-180deg) translateZ(calc(var(--scene-p) * -1));
+  transform: rotateY(-216deg) translateZ(calc(var(--scene-p) * -1));
 }
 
 .scene-face--quaver {
-  transform: rotateY(-240deg) translateZ(calc(var(--scene-p) * -1));
-}
-
-.scene-face--nds {
-  transform: rotateY(-300deg) translateZ(calc(var(--scene-p) * -1));
+  transform: rotateY(-288deg) translateZ(calc(var(--scene-p) * -1));
 }
 
 @media (prefers-reduced-motion: reduce) {
