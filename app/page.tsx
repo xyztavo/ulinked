@@ -125,17 +125,19 @@ export default function Home() {
               aria-hidden={scene !== "site"}
               className="scene-face scene-face--site bg-background text-foreground"
             >
-              <div className="relative flex min-h-full flex-col items-center justify-center px-4 py-10">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[url('/assets/static.gif')] bg-repeat opacity-5"
-                />
-                <div className="relative z-10 flex w-full flex-col items-center justify-center">
-                  <div className="flex flex-col items-center justify-center gap-12 md:flex-row md:gap-[10rem]">
-                    <Linktree onOpenGames={() => setHubOpen(true)} />
-                    {config.options.blog && <Blog />}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[url('/assets/static.gif')] bg-repeat opacity-5"
+              />
+              <div className="relative z-10 h-full overflow-y-auto">
+                <div className="flex min-h-full flex-col items-center justify-center px-4 py-10">
+                  <div className="flex w-full flex-col items-center justify-center">
+                    <div className="flex flex-col items-center justify-center gap-12 md:flex-row md:gap-[10rem]">
+                      <Linktree onOpenGames={() => setHubOpen(true)} />
+                      {config.options.blog && <Blog />}
+                    </div>
+                    <Footer />
                   </div>
-                  <Footer />
                 </div>
               </div>
             </div>
