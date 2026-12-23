@@ -8,6 +8,7 @@ const config: ConfigProps = {
     isaac: true, // the joystick icon next to the chat button: the game, with your phone as the controller
     minecraft: true, // Minecraft Webcraft inside a modal
     wosu: true, // wosu! (osu! in the browser) inside a modal
+    quaver: true, // Quaver Web Player (rhythm game) inside a modal
   },
   nickname: "ustav",
   lanyard: {

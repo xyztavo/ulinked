@@ -8,6 +8,9 @@ const credits = {
   wosu: {
     repo: "https://github.com/Mostlime12195/wosu",
   },
+  quaver: {
+    repo: "https://github.com/xyztavo/quaver-web",
+  },
 };
 
 export default credits;

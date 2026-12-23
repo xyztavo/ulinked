@@ -39,4 +39,6 @@ interface Options {
   minecraft?: boolean;
   /** wosu! (osu! in the browser), opened inside the site's modal. */
   wosu?: boolean;
+  /** Quaver Web Player (rhythm game in the browser). */
+  quaver?: boolean;
 }

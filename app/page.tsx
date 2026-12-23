@@ -12,39 +12,48 @@ import { GamesHub } from "@/components/app/games-hub";
 import { IsaacScreen } from "@/components/app/isaac-screen";
 import Linktree from "@/components/app/linktree";
 import { MineScreen } from "@/components/app/mine-screen";
+import { QuaverScreen } from "@/components/app/quaver-screen";
 import { WosuScreen } from "@/components/app/wosu-screen";
 
-type Scene = "site" | "isaac" | "mine" | "wosu";
+type Scene = "site" | "isaac" | "mine" | "wosu" | "quaver";
 
+// Five walls around the room (a pentagonal prism): turning +72° per wall
+// brings each face to the camera, and the shortest path turns both ways.
 const SCENE_ANGLES: Record<Scene, number> = {
   site: 0,
-  isaac: 90,
-  mine: 180,
-  wosu: 270,
+  isaac: 72,
+  mine: 144,
+  wosu: 216,
+  quaver: 288,
 };
 
 const GAME_SCENES: Record<GameId, Scene> = {
   isaac: "isaac",
   minecraft: "mine",
   wosu: "wosu",
+  quaver: "quaver",
 };
 
 const SCENE_GAMES: Partial<Record<Scene, GameId>> = {
   isaac: "isaac",
   mine: "minecraft",
   wosu: "wosu",
+  quaver: "quaver",
 };
 
 const canIsaac = config.options.isaac !== false;
 const canMine = config.options.minecraft !== false;
 const canWosu = config.options.wosu !== false;
+const canQuaver = config.options.quaver !== false;
 
-const availableGames = games.filter((game) => {
-  if (game.id === "isaac") return canIsaac;
-  if (game.id === "minecraft") return canMine;
+const GAME_ENABLED: Record<GameId, boolean> = {
+  isaac: canIsaac,
+  minecraft: canMine,
+  wosu: canWosu,
+  quaver: canQuaver,
+};
 
-  return canWosu;
-});
+const availableGames = games.filter((game) => GAME_ENABLED[game.id]);
 
 export default function Home() {
   const [scene, setScene] = useState<Scene>("site");
@@ -54,6 +63,7 @@ export default function Home() {
   const isaacRef = useRef<HTMLDivElement>(null);
   const mineRef = useRef<HTMLDivElement>(null);
   const wosuRef = useRef<HTMLDivElement>(null);
+  const quaverRef = useRef<HTMLDivElement>(null);
 
   const goToScene = useCallback((next: Scene) => {
     setRotation((current) => {
@@ -70,6 +80,10 @@ export default function Home() {
     isaacRef.current?.toggleAttribute("inert", hubOpen || scene !== "isaac");
     mineRef.current?.toggleAttribute("inert", hubOpen || scene !== "mine");
     wosuRef.current?.toggleAttribute("inert", hubOpen || scene !== "wosu");
+    quaverRef.current?.toggleAttribute(
+      "inert",
+      hubOpen || scene !== "quaver",
+    );
   }, [scene, hubOpen]);
 
   useEffect(() => {
@@ -160,6 +174,19 @@ export default function Home() {
             >
               <WosuScreen
                 active={scene === "wosu"}
+                onBack={() => goToScene("site")}
+                onGames={() => setHubOpen(true)}
+              />
+            </div>
+
+            {/* QUAVER FACE */}
+            <div
+              ref={quaverRef}
+              aria-hidden={scene !== "quaver"}
+              className="scene-face scene-face--quaver bg-background font-mono text-foreground"
+            >
+              <QuaverScreen
+                active={scene === "quaver"}
                 onBack={() => goToScene("site")}
                 onGames={() => setHubOpen(true)}
               />

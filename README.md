@@ -102,6 +102,9 @@ each game screen brings the hub back, and `Esc` returns to the site.
 - **wosu!** — `wosu.lunai.monster`, configured in `config/config.wosu.ts`
   (forked from [Mostlime12195/wosu](https://github.com/Mostlime12195/wosu) and
   deployed as a Cloudflare Worker from its `wrangler.toml`).
+- **Quaver Web** — `quaver.lunai.monster`, configured in `config/config.quaver.ts`
+  ([xyztavo/quaver-web](https://github.com/xyztavo/quaver-web)), a browser player
+  for Quaver `.qp` mapsets in 4K and 7K.
 
 Enable or disable each one in `config/config.ts`, and edit the card metadata
 (cover, title, tag, description) in `config/config.games.ts`. Covers live in

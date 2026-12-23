@@ -1,9 +1,11 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
+import type { GameEntry, GameId } from "@/config/config.games";
 
 import {
   ArrowUpRight,
+  AudioLines,
   Gamepad2,
   Joystick,
   Music2,
@@ -11,7 +13,6 @@ import {
   Play,
 } from "lucide-react";
 
-import type { GameEntry, GameId } from "@/config/config.games";
 
 import { AppModal } from "@/components/ui/app-modal";
 
@@ -19,6 +20,7 @@ const GAME_ICONS: Record<GameId, LucideIcon> = {
   isaac: Joystick,
   minecraft: Pickaxe,
   wosu: Music2,
+  quaver: AudioLines,
 };
 
 export function GamesHub({
@@ -60,7 +62,7 @@ export function GamesHub({
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {games.map((game) => {
               const Icon = GAME_ICONS[game.id];
               const isCurrent = current === game.id;

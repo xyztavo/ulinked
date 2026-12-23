@@ -1,8 +1,9 @@
 import mine from "./config.mine";
+import quaver from "./config.quaver";
 import wosu from "./config.wosu";
 import credits from "./config.credits";
 
-export type GameId = "isaac" | "minecraft" | "wosu";
+export type GameId = "isaac" | "minecraft" | "wosu" | "quaver";
 
 export type GameEntry = {
   id: GameId;
@@ -47,6 +48,17 @@ const games: GameEntry[] = [
     tag: "Ritmo",
     repo: credits.wosu.repo,
     url: wosu.url,
+  },
+  {
+    id: "quaver",
+    title: "Quaver Web",
+    subtitle: "Quaver no navegador",
+    description:
+      "Player web do Quaver (.qp) em 4K e 7K, com mapas oficiais e da comunidade, skins e leaderboard.",
+    image: "/assets/games/quaver.webp",
+    tag: "Ritmo",
+    repo: credits.quaver.repo,
+    url: quaver.url,
   },
 ];
 

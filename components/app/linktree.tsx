@@ -77,7 +77,8 @@ export default function Linktree({
           {/* Games: hub with covers, opens a game face on the 3D cube */}
           {(config.options.isaac !== false ||
             config.options.minecraft !== false ||
-            config.options.wosu !== false) && (
+            config.options.wosu !== false ||
+            config.options.quaver !== false) && (
             <Button
               isIconOnly
               aria-label="Games"
