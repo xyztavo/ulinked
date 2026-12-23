@@ -52,7 +52,6 @@ const GAME_ENABLED: Record<GameId, boolean> = {
   minecraft: canMine,
   wosu: canWosu,
   quaver: canQuaver,
-  nds: canNds,
   "pokemon-boundless": canNds,
   "pokemon-platinum": canNds,
   "pokemon-heartfelt": canNds,

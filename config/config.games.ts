@@ -9,7 +9,6 @@ export type GameId =
   | "minecraft"
   | "wosu"
   | "quaver"
-  | "nds"
   | "pokemon-boundless"
   | "pokemon-platinum"
   | "pokemon-heartfelt";
@@ -70,18 +69,6 @@ const games: GameEntry[] = [
     tag: "Ritmo",
     repo: credits.quaver.repo,
     url: quaver.url,
-  },
-  {
-    id: "nds",
-    title: "NDS Web",
-    subtitle: "Nintendo DS no navegador",
-    description:
-      "Emulador de Nintendo DS com catálogo de hacks e homebrew livre, além de suporte às suas ROMs locais.",
-    image: "/assets/games/nds.webp",
-    tag: "Emulação",
-    repo: credits.nds.repo,
-    url: nds.url,
-    external: true,
   },
   {
     id: "pokemon-boundless",

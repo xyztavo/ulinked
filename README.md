@@ -105,14 +105,13 @@ each game screen brings the hub back, and `Esc` returns to the site.
 - **Quaver Web** — `quaver.lunai.monster`, configured in `config/config.quaver.ts`
   ([xyztavo/quaver-web](https://github.com/xyztavo/quaver-web)), a browser player
   for Quaver `.qp` mapsets in 4K and 7K.
-- **NDS Web** — `nds.lunai.monster`, configured in `config/config.nds.ts`
-  ([xyztavo/nds](https://github.com/xyztavo/nds)), Nintendo DS emulator with a
-  catalog of hacks and homebrew. Opens in a new tab instead of embedding the
-  emulator inside ulinked, alongside the three Pokémon hack cards
-  (`/black-2`, `/platinum`, `/heartfelt`).
+- **Pokémon (NDS Web)** — three Pokémon hack cards open in a new tab to
+  `nds.lunai.monster/black-2`, `/platinum` and `/heartfelt`
+  ([xyztavo/nds](https://github.com/xyztavo/nds), configured in
+  `config/config.nds.ts`). The NDS emulator itself is not embedded in ulinked.
 
 The games hub also has a filter by game type (tag). Scene games open inside the
-pentagonal 3D room; external cards (NDS Web and Pokémon hacks) open in a new tab.
+pentagonal 3D room; external cards (the Pokémon hacks) open in a new tab.
 
 Enable or disable each one in `config/config.ts`, and edit the card metadata
 (cover, title, tag, description) in `config/config.games.ts`. Covers live in

@@ -6,7 +6,6 @@ import type { GameEntry, GameId } from "@/config/config.games";
 import {
   ArrowUpRight,
   AudioLines,
-  Gamepad,
   Gamepad2,
   Joystick,
   Music2,
@@ -23,7 +22,6 @@ const GAME_ICONS: Record<GameId, LucideIcon> = {
   minecraft: Pickaxe,
   wosu: Music2,
   quaver: AudioLines,
-  nds: Gamepad,
   "pokemon-boundless": Swords,
   "pokemon-platinum": Swords,
   "pokemon-heartfelt": Swords,
