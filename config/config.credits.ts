@@ -11,6 +11,9 @@ const credits = {
   quaver: {
     repo: "https://github.com/xyztavo/quaver-web",
   },
+  nds: {
+    repo: "https://github.com/xyztavo/nds",
+  },
 };
 
 export default credits;

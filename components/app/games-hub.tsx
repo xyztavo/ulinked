@@ -6,13 +6,14 @@ import type { GameEntry, GameId } from "@/config/config.games";
 import {
   ArrowUpRight,
   AudioLines,
+  Gamepad,
   Gamepad2,
   Joystick,
   Music2,
   Pickaxe,
   Play,
 } from "lucide-react";
-
+import { useMemo, useState } from "react";
 
 import { AppModal } from "@/components/ui/app-modal";
 
@@ -21,6 +22,7 @@ const GAME_ICONS: Record<GameId, LucideIcon> = {
   minecraft: Pickaxe,
   wosu: Music2,
   quaver: AudioLines,
+  nds: Gamepad,
 };
 
 export function GamesHub({
@@ -36,6 +38,33 @@ export function GamesHub({
   onClose: () => void;
   onSelect: (id: GameId) => void;
 }) {
+  const [filter, setFilter] = useState<string>("all");
+
+  const filters = useMemo(() => {
+    const counts = new Map<string, number>();
+
+    for (const game of games) {
+      counts.set(game.tag, (counts.get(game.tag) ?? 0) + 1);
+    }
+
+    return [
+      { id: "all", label: "Todos", count: games.length },
+      ...Array.from(counts.entries()).map(([tag, count]) => ({
+        id: tag,
+        label: tag,
+        count,
+      })),
+    ];
+  }, [games]);
+
+  const activeFilter = filters.some((item) => item.id === filter)
+    ? filter
+    : "all";
+  const visibleGames =
+    activeFilter === "all"
+      ? games
+      : games.filter((game) => game.tag === activeFilter);
+
   return (
     <AppModal
       isOpen={open}
@@ -44,26 +73,57 @@ export function GamesHub({
       onClose={onClose}
     >
       <div className="flex min-h-0 flex-1 flex-col">
-        <div className="flex shrink-0 items-start gap-3 border-b border-foreground/10 px-5 pb-4 pr-14 pt-5 sm:px-7 sm:pb-5 sm:pr-16 sm:pt-6">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-foreground/15 text-primary">
-            <Gamepad2 size={19} />
-          </span>
-          <div className="min-w-0">
-            <h2
-              className="text-lg font-semibold leading-tight text-foreground sm:text-xl"
-              id="games-hub-title"
-            >
-              Jogos
-            </h2>
-            <p className="mt-0.5 text-xs text-foreground/50">
-              Escolha um jogo para girar o cubo até ele
-            </p>
+        <div className="flex shrink-0 flex-col gap-3 border-b border-foreground/10 px-5 pb-4 pr-14 pt-5 sm:px-7 sm:pb-5 sm:pr-16 sm:pt-6">
+          <div className="flex items-start gap-3">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-foreground/15 text-primary">
+              <Gamepad2 size={19} />
+            </span>
+            <div className="min-w-0">
+              <h2
+                className="text-lg font-semibold leading-tight text-foreground sm:text-xl"
+                id="games-hub-title"
+              >
+                Jogos
+              </h2>
+              <p className="mt-0.5 text-xs text-foreground/50">
+                Escolha um jogo para girar o cubo até ele
+              </p>
+            </div>
+          </div>
+
+          <div
+            aria-label="Filtrar por tipo de jogo"
+            className="flex flex-wrap items-center gap-2"
+            role="group"
+          >
+            {filters.map((item) => {
+              const isActive = activeFilter === item.id;
+
+              return (
+                <button
+                  key={item.id}
+                  aria-pressed={isActive}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                    isActive
+                      ? "border-primary bg-primary text-white"
+                      : "border-foreground/15 bg-foreground/[0.02] text-foreground/60 hover:border-primary/60 hover:text-foreground"
+                  }`}
+                  type="button"
+                  onClick={() => setFilter(item.id)}
+                >
+                  {item.label}
+                  <span className={isActive ? "text-white/70" : "text-foreground/35"}>
+                    {item.count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {games.map((game) => {
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {visibleGames.map((game) => {
               const Icon = GAME_ICONS[game.id];
               const isCurrent = current === game.id;
 

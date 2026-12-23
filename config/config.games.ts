@@ -2,8 +2,9 @@ import mine from "./config.mine";
 import quaver from "./config.quaver";
 import wosu from "./config.wosu";
 import credits from "./config.credits";
+import nds from "./config.nds";
 
-export type GameId = "isaac" | "minecraft" | "wosu" | "quaver";
+export type GameId = "isaac" | "minecraft" | "wosu" | "quaver" | "nds";
 
 export type GameEntry = {
   id: GameId;
@@ -59,6 +60,17 @@ const games: GameEntry[] = [
     tag: "Ritmo",
     repo: credits.quaver.repo,
     url: quaver.url,
+  },
+  {
+    id: "nds",
+    title: "NDS Web",
+    subtitle: "Nintendo DS no navegador",
+    description:
+      "Emulador de Nintendo DS com catálogo de hacks e homebrew livre, além de suporte às suas ROMs locais.",
+    image: "/assets/games/nds.webp",
+    tag: "Emulação",
+    repo: credits.nds.repo,
+    url: nds.url,
   },
 ];
 

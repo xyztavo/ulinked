@@ -12,19 +12,21 @@ import { GamesHub } from "@/components/app/games-hub";
 import { IsaacScreen } from "@/components/app/isaac-screen";
 import Linktree from "@/components/app/linktree";
 import { MineScreen } from "@/components/app/mine-screen";
+import { NdsScreen } from "@/components/app/nds-screen";
 import { QuaverScreen } from "@/components/app/quaver-screen";
 import { WosuScreen } from "@/components/app/wosu-screen";
 
-type Scene = "site" | "isaac" | "mine" | "wosu" | "quaver";
+type Scene = "site" | "isaac" | "mine" | "wosu" | "quaver" | "nds";
 
-// Five walls around the room (a pentagonal prism): turning +72° per wall
+// Six walls around the room (a hexagonal prism): turning +60° per wall
 // brings each face to the camera, and the shortest path turns both ways.
 const SCENE_ANGLES: Record<Scene, number> = {
   site: 0,
-  isaac: 72,
-  mine: 144,
-  wosu: 216,
-  quaver: 288,
+  isaac: 60,
+  mine: 120,
+  wosu: 180,
+  quaver: 240,
+  nds: 300,
 };
 
 const GAME_SCENES: Record<GameId, Scene> = {
@@ -32,6 +34,7 @@ const GAME_SCENES: Record<GameId, Scene> = {
   minecraft: "mine",
   wosu: "wosu",
   quaver: "quaver",
+  nds: "nds",
 };
 
 const SCENE_GAMES: Partial<Record<Scene, GameId>> = {
@@ -39,18 +42,21 @@ const SCENE_GAMES: Partial<Record<Scene, GameId>> = {
   mine: "minecraft",
   wosu: "wosu",
   quaver: "quaver",
+  nds: "nds",
 };
 
 const canIsaac = config.options.isaac !== false;
 const canMine = config.options.minecraft !== false;
 const canWosu = config.options.wosu !== false;
 const canQuaver = config.options.quaver !== false;
+const canNds = config.options.nds !== false;
 
 const GAME_ENABLED: Record<GameId, boolean> = {
   isaac: canIsaac,
   minecraft: canMine,
   wosu: canWosu,
   quaver: canQuaver,
+  nds: canNds,
 };
 
 const availableGames = games.filter((game) => GAME_ENABLED[game.id]);
@@ -64,6 +70,7 @@ export default function Home() {
   const mineRef = useRef<HTMLDivElement>(null);
   const wosuRef = useRef<HTMLDivElement>(null);
   const quaverRef = useRef<HTMLDivElement>(null);
+  const ndsRef = useRef<HTMLDivElement>(null);
 
   const goToScene = useCallback((next: Scene) => {
     setRotation((current) => {
@@ -84,6 +91,7 @@ export default function Home() {
       "inert",
       hubOpen || scene !== "quaver",
     );
+    ndsRef.current?.toggleAttribute("inert", hubOpen || scene !== "nds");
   }, [scene, hubOpen]);
 
   useEffect(() => {
@@ -189,6 +197,19 @@ export default function Home() {
             >
               <QuaverScreen
                 active={scene === "quaver"}
+                onBack={() => goToScene("site")}
+                onGames={() => setHubOpen(true)}
+              />
+            </div>
+
+            {/* NDS FACE */}
+            <div
+              ref={ndsRef}
+              aria-hidden={scene !== "nds"}
+              className="scene-face scene-face--nds bg-background font-mono text-foreground"
+            >
+              <NdsScreen
+                active={scene === "nds"}
                 onBack={() => goToScene("site")}
                 onGames={() => setHubOpen(true)}
               />
