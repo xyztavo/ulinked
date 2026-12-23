@@ -105,6 +105,12 @@ each game screen brings the hub back, and `Esc` returns to the site.
 - **Quaver Web** — `quaver.lunai.monster`, configured in `config/config.quaver.ts`
   ([xyztavo/quaver-web](https://github.com/xyztavo/quaver-web)), a browser player
   for Quaver `.qp` mapsets in 4K and 7K.
+- **NDS Web** — `nds.lunai.monster`, configured in `config/config.nds.ts`
+  ([xyztavo/nds](https://github.com/xyztavo/nds)), Nintendo DS emulator with a
+  catalog of hacks and homebrew.
+
+The games hub also has a filter by game type (tag) and links each game's screen
+inside a hexagonal 3D room.
 
 Enable or disable each one in `config/config.ts`, and edit the card metadata
 (cover, title, tag, description) in `config/config.games.ts`. Covers live in
