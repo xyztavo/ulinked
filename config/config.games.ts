@@ -23,6 +23,8 @@ export type GameEntry = {
   tag: string;
   repo: string;
   url?: string;
+  /** Abre a URL em uma nova aba em vez de girar o cubo para uma cena interna. */
+  external?: boolean;
 };
 
 const games: GameEntry[] = [
@@ -79,6 +81,7 @@ const games: GameEntry[] = [
     tag: "Emulação",
     repo: credits.nds.repo,
     url: nds.url,
+    external: true,
   },
   {
     id: "pokemon-boundless",
@@ -89,7 +92,8 @@ const games: GameEntry[] = [
     image: "/assets/games/nds-boundless.webp",
     tag: "Pokémon",
     repo: credits.nds.repo,
-    url: `${nds.url}boundless-black-2`,
+    url: `${nds.url}black-2`,
+    external: true,
   },
   {
     id: "pokemon-platinum",
@@ -100,7 +104,8 @@ const games: GameEntry[] = [
     image: "/assets/games/nds-platinum.webp",
     tag: "Pokémon",
     repo: credits.nds.repo,
-    url: `${nds.url}platinum-reforged`,
+    url: `${nds.url}platinum`,
+    external: true,
   },
   {
     id: "pokemon-heartfelt",
@@ -111,7 +116,8 @@ const games: GameEntry[] = [
     image: "/assets/games/nds-heartfelt.webp",
     tag: "Pokémon",
     repo: credits.nds.repo,
-    url: `${nds.url}heartfelt-gold`,
+    url: `${nds.url}heartfelt`,
+    external: true,
   },
 ];
 

@@ -90,7 +90,7 @@ export function GamesHub({
                 Jogos
               </h2>
               <p className="mt-0.5 text-xs text-foreground/50">
-                Escolha um jogo para girar o cubo até ele
+                Escolha um jogo para abrir
               </p>
             </div>
           </div>

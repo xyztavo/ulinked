@@ -6,39 +6,32 @@ import { X } from "lucide-react";
 import config from "../config/config";
 
 import games, { GameId } from "@/config/config.games";
-import nds from "@/config/config.nds";
 import Blog from "@/components/blog/blog";
 import Footer from "@/components/app/footer";
 import { GamesHub } from "@/components/app/games-hub";
 import { IsaacScreen } from "@/components/app/isaac-screen";
 import Linktree from "@/components/app/linktree";
 import { MineScreen } from "@/components/app/mine-screen";
-import { NdsScreen } from "@/components/app/nds-screen";
 import { QuaverScreen } from "@/components/app/quaver-screen";
 import { WosuScreen } from "@/components/app/wosu-screen";
 
-type Scene = "site" | "isaac" | "mine" | "wosu" | "quaver" | "nds";
+type Scene = "site" | "isaac" | "mine" | "wosu" | "quaver";
 
-// Six walls around the room (a hexagonal prism): turning +60° per wall
+// Five walls around the room (a pentagonal prism): turning +72° per wall
 // brings each face to the camera, and the shortest path turns both ways.
 const SCENE_ANGLES: Record<Scene, number> = {
   site: 0,
-  isaac: 60,
-  mine: 120,
-  wosu: 180,
-  quaver: 240,
-  nds: 300,
+  isaac: 72,
+  mine: 144,
+  wosu: 216,
+  quaver: 288,
 };
 
-const GAME_SCENES: Record<GameId, Scene> = {
+const GAME_SCENES: Partial<Record<GameId, Scene>> = {
   isaac: "isaac",
   minecraft: "mine",
   wosu: "wosu",
   quaver: "quaver",
-  nds: "nds",
-  "pokemon-boundless": "nds",
-  "pokemon-platinum": "nds",
-  "pokemon-heartfelt": "nds",
 };
 
 const SCENE_GAMES: Partial<Record<Scene, GameId>> = {
@@ -46,7 +39,6 @@ const SCENE_GAMES: Partial<Record<Scene, GameId>> = {
   mine: "minecraft",
   wosu: "wosu",
   quaver: "quaver",
-  nds: "nds",
 };
 
 const canIsaac = config.options.isaac !== false;
@@ -70,7 +62,6 @@ const availableGames = games.filter((game) => GAME_ENABLED[game.id]);
 
 export default function Home() {
   const [scene, setScene] = useState<Scene>("site");
-  const [selectedGame, setSelectedGame] = useState<GameId | null>(null);
   const [rotation, setRotation] = useState(0);
   const [hubOpen, setHubOpen] = useState(false);
   const siteRef = useRef<HTMLDivElement>(null);
@@ -78,7 +69,6 @@ export default function Home() {
   const mineRef = useRef<HTMLDivElement>(null);
   const wosuRef = useRef<HTMLDivElement>(null);
   const quaverRef = useRef<HTMLDivElement>(null);
-  const ndsRef = useRef<HTMLDivElement>(null);
 
   const goToScene = useCallback((next: Scene) => {
     setRotation((current) => {
@@ -99,7 +89,6 @@ export default function Home() {
       "inert",
       hubOpen || scene !== "quaver",
     );
-    ndsRef.current?.toggleAttribute("inert", hubOpen || scene !== "nds");
   }, [scene, hubOpen]);
 
   useEffect(() => {
@@ -122,17 +111,24 @@ export default function Home() {
   }, [scene, hubOpen, goToScene]);
 
   const selectGame = (id: GameId) => {
-    setSelectedGame(id);
-    setHubOpen(false);
-    goToScene(GAME_SCENES[id]);
-  };
+    const entry = games.find((game) => game.id === id);
 
-  const selectedEntry =
-    selectedGame !== null ? games.find((game) => game.id === selectedGame) : null;
-  const ndsUrl =
-    selectedEntry && GAME_SCENES[selectedEntry.id] === "nds" && selectedEntry.url
-      ? selectedEntry.url
-      : nds.url;
+    if (entry?.external && entry.url) {
+      setHubOpen(false);
+      const opened = window.open(entry.url, "_blank", "noopener,noreferrer");
+
+      if (!opened) window.location.assign(entry.url);
+
+      return;
+    }
+
+    const nextScene = GAME_SCENES[id];
+
+    if (!nextScene) return;
+
+    setHubOpen(false);
+    goToScene(nextScene);
+  };
 
   return (
     <>
@@ -217,20 +213,6 @@ export default function Home() {
                 onGames={() => setHubOpen(true)}
               />
             </div>
-
-            {/* NDS FACE */}
-            <div
-              ref={ndsRef}
-              aria-hidden={scene !== "nds"}
-              className="scene-face scene-face--nds bg-background font-mono text-foreground"
-            >
-              <NdsScreen
-                active={scene === "nds"}
-                url={ndsUrl}
-                onBack={() => goToScene("site")}
-                onGames={() => setHubOpen(true)}
-              />
-            </div>
           </div>
         </div>
 
@@ -247,11 +229,7 @@ export default function Home() {
       </div>
 
       <GamesHub
-        current={
-          scene === "site"
-            ? null
-            : selectedGame ?? SCENE_GAMES[scene] ?? null
-        }
+        current={SCENE_GAMES[scene] ?? null}
         games={availableGames}
         open={hubOpen}
         onClose={() => setHubOpen(false)}
