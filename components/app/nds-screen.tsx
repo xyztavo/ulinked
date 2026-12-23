@@ -15,16 +15,22 @@ import nds from "@/config/config.nds";
 
 export function NdsScreen({
   active,
+  url,
   onBack,
   onGames,
 }: {
   active: boolean;
+  url: string;
   onBack: () => void;
   onGames: () => void;
 }) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [showFrame, setShowFrame] = useState(false);
   const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    setLoaded(false);
+  }, [url]);
 
   useEffect(() => {
     if (active) {
@@ -92,7 +98,7 @@ export function NdsScreen({
           </button>
           <a
             className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-foreground/15 bg-transparent px-3 text-xs text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-white"
-            href={nds.url}
+            href={url}
             rel="noreferrer"
             target="_blank"
           >
@@ -117,7 +123,7 @@ export function NdsScreen({
             allowFullScreen
             allow="autoplay; fullscreen; gamepad; pointer-lock; clipboard-write"
             className="h-full w-full border-0 bg-black"
-            src={nds.url}
+            src={url}
             title="NDS Web"
             onLoad={() => setLoaded(true)}
           />

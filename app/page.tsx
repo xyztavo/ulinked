@@ -6,6 +6,7 @@ import { X } from "lucide-react";
 import config from "../config/config";
 
 import games, { GameId } from "@/config/config.games";
+import nds from "@/config/config.nds";
 import Blog from "@/components/blog/blog";
 import Footer from "@/components/app/footer";
 import { GamesHub } from "@/components/app/games-hub";
@@ -35,6 +36,9 @@ const GAME_SCENES: Record<GameId, Scene> = {
   wosu: "wosu",
   quaver: "quaver",
   nds: "nds",
+  "pokemon-boundless": "nds",
+  "pokemon-platinum": "nds",
+  "pokemon-heartfelt": "nds",
 };
 
 const SCENE_GAMES: Partial<Record<Scene, GameId>> = {
@@ -57,12 +61,16 @@ const GAME_ENABLED: Record<GameId, boolean> = {
   wosu: canWosu,
   quaver: canQuaver,
   nds: canNds,
+  "pokemon-boundless": canNds,
+  "pokemon-platinum": canNds,
+  "pokemon-heartfelt": canNds,
 };
 
 const availableGames = games.filter((game) => GAME_ENABLED[game.id]);
 
 export default function Home() {
   const [scene, setScene] = useState<Scene>("site");
+  const [selectedGame, setSelectedGame] = useState<GameId | null>(null);
   const [rotation, setRotation] = useState(0);
   const [hubOpen, setHubOpen] = useState(false);
   const siteRef = useRef<HTMLDivElement>(null);
@@ -114,9 +122,17 @@ export default function Home() {
   }, [scene, hubOpen, goToScene]);
 
   const selectGame = (id: GameId) => {
+    setSelectedGame(id);
     setHubOpen(false);
     goToScene(GAME_SCENES[id]);
   };
+
+  const selectedEntry =
+    selectedGame !== null ? games.find((game) => game.id === selectedGame) : null;
+  const ndsUrl =
+    selectedEntry && GAME_SCENES[selectedEntry.id] === "nds" && selectedEntry.url
+      ? selectedEntry.url
+      : nds.url;
 
   return (
     <>
@@ -210,6 +226,7 @@ export default function Home() {
             >
               <NdsScreen
                 active={scene === "nds"}
+                url={ndsUrl}
                 onBack={() => goToScene("site")}
                 onGames={() => setHubOpen(true)}
               />
@@ -230,7 +247,11 @@ export default function Home() {
       </div>
 
       <GamesHub
-        current={SCENE_GAMES[scene] ?? null}
+        current={
+          scene === "site"
+            ? null
+            : selectedGame ?? SCENE_GAMES[scene] ?? null
+        }
         games={availableGames}
         open={hubOpen}
         onClose={() => setHubOpen(false)}

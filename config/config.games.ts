@@ -4,7 +4,15 @@ import wosu from "./config.wosu";
 import credits from "./config.credits";
 import nds from "./config.nds";
 
-export type GameId = "isaac" | "minecraft" | "wosu" | "quaver" | "nds";
+export type GameId =
+  | "isaac"
+  | "minecraft"
+  | "wosu"
+  | "quaver"
+  | "nds"
+  | "pokemon-boundless"
+  | "pokemon-platinum"
+  | "pokemon-heartfelt";
 
 export type GameEntry = {
   id: GameId;
@@ -71,6 +79,39 @@ const games: GameEntry[] = [
     tag: "Emulação",
     repo: credits.nds.repo,
     url: nds.url,
+  },
+  {
+    id: "pokemon-boundless",
+    title: "Pokémon Boundless Black 2",
+    subtitle: "Hack NDS · Boundless",
+    description:
+      "Black 2 com Johto, 1.025 Pokémon e Mega Evolução. Abre a ficha no NDS Web para aplicar o patch na sua ROM base.",
+    image: "/assets/games/nds-boundless.webp",
+    tag: "Pokémon",
+    repo: credits.nds.repo,
+    url: `${nds.url}boundless-black-2`,
+  },
+  {
+    id: "pokemon-platinum",
+    title: "Pokémon Platinum Reforged",
+    subtitle: "Hack NDS · Platinum",
+    description:
+      "Sinnoh com batalhas da quinta geração e visual refeito. Abre a ficha no NDS Web para baixar o patch e aplicar na ROM base.",
+    image: "/assets/games/nds-platinum.webp",
+    tag: "Pokémon",
+    repo: credits.nds.repo,
+    url: `${nds.url}platinum-reforged`,
+  },
+  {
+    id: "pokemon-heartfelt",
+    title: "Pokémon Heartfelt Gold",
+    subtitle: "Hack NDS · HeartGold",
+    description:
+      "HeartGold com 1.000 Pokémon, Mega Evoluções e mapas novos. Abre a ficha no NDS Web para aplicar o patch na sua ROM base.",
+    image: "/assets/games/nds-heartfelt.webp",
+    tag: "Pokémon",
+    repo: credits.nds.repo,
+    url: `${nds.url}heartfelt-gold`,
   },
 ];
 
