@@ -105,6 +105,10 @@ each game screen brings the hub back, and `Esc` returns to the site.
 - **Quaver Web** — `quaver.lunai.monster`, configured in `config/config.quaver.ts`
   ([xyztavo/quaver-web](https://github.com/xyztavo/quaver-web)), a browser player
   for Quaver `.qp` mapsets in 4K and 7K.
+- **Hypno's Lullaby Reboot** — `hypno.lunai.monster`, configured in
+  `config/config.hypno.ts` ([xyztavo/hypno-play](https://github.com/xyztavo/hypno-play)),
+  the FNF Poképasta reboot web port (Godot/WASM, 1080p) hosted as a Cloudflare
+  Worker; the card opens it in a new tab (`external: true`).
 
 The games hub also has a filter by game type (tag). Scene games open inside the
 pentagonal 3D room.
