@@ -41,4 +41,6 @@ interface Options {
   wosu?: boolean;
   /** Quaver Web Player (rhythm game in the browser). */
   quaver?: boolean;
+  /** Hypno's Lullaby Reboot [Demo] (Godot/WASM in 1080p, hosted at hypno.lunai.monster). */
+  hypno?: boolean;
 }

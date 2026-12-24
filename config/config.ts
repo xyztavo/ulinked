@@ -9,6 +9,7 @@ const config: ConfigProps = {
     minecraft: true, // Minecraft Webcraft inside a modal
     wosu: true, // wosu! (osu! in the browser) inside a modal
     quaver: true, // Quaver Web Player (rhythm game) inside a modal
+    hypno: true, // Hypno's Lullaby Reboot (FNF Poképasta, Godot/WASM 1080p) — opens hypno.lunai.monster in a new tab
   },
   nickname: "ustav",
   lanyard: {

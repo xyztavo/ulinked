@@ -11,6 +11,9 @@ const credits = {
   quaver: {
     repo: "https://github.com/xyztavo/quaver-web",
   },
+  hypno: {
+    repo: "https://github.com/xyztavo/hypno-play",
+  },
 };
 
 export default credits;

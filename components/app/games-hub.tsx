@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   AudioLines,
   Gamepad2,
+  Ghost,
   Joystick,
   Music2,
   Pickaxe,
@@ -21,6 +22,7 @@ const GAME_ICONS: Record<GameId, LucideIcon> = {
   minecraft: Pickaxe,
   wosu: Music2,
   quaver: AudioLines,
+  hypno: Ghost,
 };
 
 export function GamesHub({

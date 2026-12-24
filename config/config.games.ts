@@ -1,13 +1,15 @@
 import mine from "./config.mine";
 import quaver from "./config.quaver";
 import wosu from "./config.wosu";
+import hypno from "./config.hypno";
 import credits from "./config.credits";
 
 export type GameId =
   | "isaac"
   | "minecraft"
   | "wosu"
-  | "quaver";
+  | "quaver"
+  | "hypno";
 
 export type GameEntry = {
   id: GameId;
@@ -65,6 +67,18 @@ const games: GameEntry[] = [
     tag: "Ritmo",
     repo: credits.quaver.repo,
     url: quaver.url,
+  },
+  {
+    id: "hypno",
+    title: "Hypno's Lullaby Reboot",
+    subtitle: "FNF Poképasta no navegador",
+    description:
+      "O reboot de Hypno's Lullaby em Godot/WASM (1080p): Safety Lullaby, Monochrome e Chimera, direto do Cabinet of Novelties.",
+    image: "/assets/games/hypno.webp",
+    tag: "Ritmo",
+    repo: credits.hypno.repo,
+    url: hypno.url,
+    external: true,
   },
 ];
 
